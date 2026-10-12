@@ -25,10 +25,9 @@ export default function AdminBlogEditor() {
     useEffect(() => {
         async function fetchBlog() {
             setLoading(true)
-            const token = localStorage.getItem('cwh_token')
             try {
                 const res = await fetch(`${API_BASE_URL}/blogs/${id}`, {
-                    headers: { 'Authorization': `Bearer ${token}` }
+                    credentials: 'include'
                 })
                 const data = await res.json()
                 if (res.ok) {
@@ -69,8 +68,6 @@ export default function AdminBlogEditor() {
         setError('')
         setLoading(true)
 
-        const token = localStorage.getItem('cwh_token')
-
         try {
             const url = isEditMode ? `${API_BASE_URL}/blogs/${id}` : `${API_BASE_URL}/blogs`
             const method = isEditMode ? 'PUT' : 'POST'
@@ -79,8 +76,8 @@ export default function AdminBlogEditor() {
                 method: method,
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
                 },
+                credentials: 'include',
                 body: JSON.stringify({
                     ...formData,
                     tags: typeof formData.tags === 'string'

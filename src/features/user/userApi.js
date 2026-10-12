@@ -1,14 +1,11 @@
 import API_BASE_URL from '../../lib/api';
 
-export const USER_TOKEN_KEY = 'cwh_user_token';
-
 export async function userRequest(path, options = {}) {
-    const token = localStorage.getItem(USER_TOKEN_KEY);
     const response = await fetch(`${API_BASE_URL}${path}`, {
         ...options,
+        credentials: 'include',
         headers: {
             ...(options.body ? { 'Content-Type': 'application/json' } : {}),
-            ...(token ? { Authorization: `Bearer ${token}` } : {}),
             ...options.headers,
         },
     });

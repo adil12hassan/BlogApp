@@ -23,12 +23,12 @@ export default function AdminLogin({ onLoginSuccess }) {
         try {
             const response = await fetch(`${API_BASE_URL}/auth/login`, {
                 method: 'POST',
+                credentials: 'include',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(formData),
             });
             const data = await response.json();
             if (!response.ok) throw new Error(data.message || 'Login failed.');
-            localStorage.setItem('cwh_token', data.token);
             if (onLoginSuccess) onLoginSuccess();
             else navigate('/admin/dashboard');
         } catch (loginError) {

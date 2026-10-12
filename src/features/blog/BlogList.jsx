@@ -50,7 +50,7 @@ export default function BlogList() {
 
     return (
         <>
-            <SEOHead title="All Blogs | CodeWithHassan" description="Browse web development tutorials, project notes, and the latest articles from CodeWithHassan." url="/blogs" />
+            <SEOHead title="Web Development Blog | Adil Hassan" description="Read Adil Hassan's practical articles about React, JavaScript, Node.js, MongoDB, MERN stack development, and building web projects." url="/blogs" keywords="Adil Hassan blog, adil12hassan articles, web development blog Pakistan, React tutorials, JavaScript articles, Node.js, MongoDB, MERN stack tutorials" />
             <Navbar />
             <main>
                 <section className="bg-surface-soft py-16 dark:bg-surface-dark-soft md:py-24">

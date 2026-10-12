@@ -43,7 +43,7 @@ export default function UserDashboard() {
     const recentReading = collections.history?.slice(0, 4) || [];
     return (
         <div className="space-y-7">
-            {unavailable && <div role="status" className="rounded-2xl border border-amber-300/70 bg-amber-500/10 px-5 py-4 text-sm leading-relaxed text-amber-800 dark:border-amber-500/30 dark:text-amber-200"><strong>Account activity is not connected yet.</strong> These dashboard sections need reader API endpoints from the server before they can load or save your data.</div>}
+            {unavailable && <div role="status" className="rounded-2xl border border-amber-300/70 bg-amber-500/10 px-5 py-4 text-sm leading-relaxed text-amber-800 dark:border-amber-500/30 dark:text-amber-200"><strong>Couldn’t load some account activity.</strong> Refresh the page. If this continues, sign out and back in; the server may not recognize your current session.</div>}
             <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Account activity summary">
                 {sections.map((section) => (
                     <Link key={section.key} to={section.to} className="card group p-5 transition-transform hover:-translate-y-1">

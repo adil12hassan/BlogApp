@@ -27,7 +27,7 @@ Start the development server:
 npm run dev
 ```
 
-Vite prints the local URL, usually `http://localhost:5173`. If `VITE_API_URL` is omitted, the client uses `http://localhost:5000/api` in development and the configured production API fallback in production. Set `VITE_API_URL` explicitly for deployed environments.
+Vite prints the local URL, usually `http://localhost:5173`. In development, `VITE_API_URL` can point to a local API. In production, API requests use the same-origin `/api` proxy configured in `vercel.json` so authentication cookies work reliably.
 
 ## Commands
 
@@ -42,9 +42,14 @@ Vite prints the local URL, usually `http://localhost:5173`. If `VITE_API_URL` is
 
 | Route | Description |
 |---|---|
-| `/` | Portfolio homepage; shows up to three newest blog posts |
+| `/` | Portfolio homepage; shows a short About section and up to three project/profile cards |
+| `/about` | Full About page |
+| `/projects` | Published project portfolio |
+| `/profiles` | Published external profiles |
 | `/blogs` | Searchable and paginated published blog list |
 | `/blog/:slug` | Public article with reactions, comments, and save controls |
+| `/courses` | Public published course catalog and course details |
+| `/books` | Public published book catalog and book details |
 | `/services` | Service cards, custom quote details, and inquiry path |
 | `/login` | Reader login |
 | `/signup` | Reader account registration |
@@ -56,7 +61,12 @@ Vite prints the local URL, usually `http://localhost:5173`. If `VITE_API_URL` is
 | `/dashboard/profile` | Reader display name and profile details |
 | `/dashboard/settings` | Account actions |
 | `/admin` | Admin login |
-| `/admin/dashboard` | Protected blog administration |
+| `/admin/dashboard` | Protected content overview with blog, book, course, project, and profile counts |
+| `/admin/blogs` | Protected blog management |
+| `/admin/courses` | Protected course CRUD and publication controls |
+| `/admin/books` | Protected book CRUD and publication controls |
+| `/admin/projects` | Protected project CRUD and publication controls |
+| `/admin/profiles` | Protected profile CRUD and publication controls |
 
 ## How the client is organized
 
@@ -76,14 +86,14 @@ src/
 
 ## API integration
 
-The client sends requests to `VITE_API_URL`. For local development, the server should be available at `http://localhost:5000`, and the API prefix is `/api`.
+In development, the client sends requests to `VITE_API_URL` or `http://localhost:5000/api`. In production, `/api` is proxied to the deployed backend by `vercel.json`.
 
-Reader sign-in and account actions use `/api/users/*`. Admin blog management uses `/api/auth/login` and protected `/api/blogs/*` routes. Public articles and their comment/reaction summaries use `/api/blogs/*`. Contact form submissions use `POST /api/send-email`.
+Reader sign-in and account actions use `/api/users/*`. Admin content management uses protected `/api/blogs/*`, `/api/courses/*`, `/api/books/*`, `/api/projects/*`, and `/api/profiles/*` routes. Public catalogs and portfolios expose only published items. Free published course and book text is stored in MongoDB and readable publicly; only admins can create, edit, publish, or remove entries. Contact form submissions use `POST /api/send-email`.
 
-Reader accounts require the server's MongoDB configuration and `JWT_SECRET`. The reader token is stored separately from the admin token. Comment ownership is enforced by the server as well as reflected in the interface.
+Reader accounts require the server's MongoDB configuration. Reader and admin sessions use separate server-side roles and HttpOnly cookies; authentication tokens are not stored in localStorage. Comment ownership is enforced by the server as well as reflected in the interface.
 
 ## Build and deployment
 
-Run `npm run build` to create `dist/`. The included `vercel.json` rewrites client-side routes to `index.html` so direct visits to paths such as `/blogs` and `/dashboard` load the React app. Configure `VITE_API_URL` in the hosting provider to point to the deployed API, including its `/api` prefix.
+Run `npm run build` to create `dist/`. The included `vercel.json` proxies `/api/*` requests to the backend and rewrites client-side routes to `index.html` so direct visits to paths such as `/blogs` and `/dashboard` load the React app.
 
 Do not commit `.env` files. The client is covered by the repository's proprietary license; third-party packages and media remain under their own licenses.

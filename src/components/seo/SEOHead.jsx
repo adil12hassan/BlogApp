@@ -5,11 +5,12 @@ import { Helmet } from 'react-helmet-async';
  * Handles primary meta tags, Open Graph (OG), Twitter Cards, and canonical links.
  */
 export default function SEOHead({
-  title = "Adil Hassan | adil12hassan - Web Developer & Blogger",
-  description = "Official portfolio and blog of Adil Hassan (adil12hassan/adil-12-hassan). Explore web development insights, MERN stack tutorials, and portfolio projects.",
+  title = "Adil Hassan | Full-Stack Web Developer in Pakistan",
+  description = "Adil Hassan (adil12hassan) is a full-stack web developer in Faisalabad, Pakistan, building React, Node.js, and MongoDB websites and applications.",
   url = "https://code-with-hassan-phi.vercel.app",
-  image = "https://code-with-hassan-phi.vercel.app/my.jpg",
-  keywords = "adil12hassan, adil-12-hassan, Adil Hassan, CodeWithHassan, MERN stack developer, web developer portfolio, JavaScript blogger, Pakistan developer",
+  image = "https://code-with-hassan-phi.vercel.app/profile.png",
+  keywords = "Adil Hassan, adil12hassan, Adil Hassan web developer, full-stack web developer Pakistan, MERN stack developer Pakistan, React developer, Node.js developer, Faisalabad web developer",
+  structuredData,
   noindex = false,
   ogType = "website"
 }) {
@@ -23,6 +24,7 @@ export default function SEOHead({
       <meta name="description" content={description} />
       <meta name="keywords" content={keywords} />
       <meta name="author" content="Adil Hassan (adil12hassan)" />
+      <meta name="theme-color" content="#0b0d10" />
 
       {/* Indexing Control */}
       {noindex ? (
@@ -40,6 +42,7 @@ export default function SEOHead({
       <meta property="og:title" content={cleanTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={image} />
+      <meta property="og:site_name" content="CodeWithHassan" />
 
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
@@ -47,6 +50,7 @@ export default function SEOHead({
       <meta name="twitter:title" content={cleanTitle} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />
+      {structuredData && <script type="application/ld+json">{JSON.stringify(structuredData)}</script>}
     </Helmet>
   );
 }

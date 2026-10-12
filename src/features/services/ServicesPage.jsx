@@ -10,13 +10,13 @@ export default function ServicesPage() {
 
     return (
         <>
-            <SEOHead title="Web Development Services | CodeWithHassan" description="Explore web development, UI/UX, API, and full stack services from CodeWithHassan. Request a custom project quote." url="/services" />
+            <SEOHead title="Web Development Services | Adil Hassan" description="Hire Adil Hassan for React frontend development, Node.js and Express APIs, MongoDB database design, and full-stack web applications in Pakistan." url="/services" keywords="Adil Hassan web development services, React developer Pakistan, Node.js developer Pakistan, MERN stack development, MongoDB database design, REST API development, Faisalabad web developer" />
             <Navbar />
             <main>
                 <section className="bg-surface-soft py-16 dark:bg-surface-dark-soft md:py-24">
                     <div className="container-page max-w-4xl text-center">
                         <p className="section-eyebrow">Work with me</p>
-                        <h1 className="text-4xl font-extrabold tracking-tight text-ink dark:text-ink-dark md:text-6xl">Let's build something <span className="text-accent dark:text-accent-dark">useful.</span></h1>
+                        <h1 className="text-4xl font-extrabold tracking-tight text-ink dark:text-ink-dark md:text-6xl">Web Development Services by <span className="text-accent dark:text-accent-dark">Adil Hassan</span></h1>
                         <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-ink-soft dark:text-ink-dark-soft md:text-lg">Choose the kind of help you need. Every project is scoped around your goals, so pricing is provided as a custom quote after we discuss the details.</p>
                         <a href="#service-list" className="btn-primary mt-8">Explore services <i className="fa-solid fa-arrow-down text-xs" /></a>
                     </div>

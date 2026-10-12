@@ -72,7 +72,7 @@ export default function BlogDetail() {
         "@type": "BlogPosting",
         "headline": blog.title,
         "description": blog.description,
-        "image": blog.coverImage || blog.thumbnail || "https://code-with-hassan-phi.vercel.app/my.jpg",
+        "image": blog.coverImage || blog.thumbnail || "https://code-with-hassan-phi.vercel.app/profile.png",
         "datePublished": blog.createdAt,
         "dateModified": blog.updatedAt || blog.createdAt,
         "author": {
@@ -102,8 +102,8 @@ export default function BlogDetail() {
                         title={blog.title}
                         description={blog.description}
                         url={`/blog/${blog.slug}`}
-                        image={blog.coverImage || blog.thumbnail || "https://code-with-hassan-phi.vercel.app/my.jpg"}
-                        keywords={blog.tags ? blog.tags.join(', ') : 'adil12hassan'}
+                        image={blog.coverImage || blog.thumbnail || "https://code-with-hassan-phi.vercel.app/profile.png"}
+                        keywords={["Adil Hassan", "adil12hassan", ...(blog.tags || [])].join(', ')}
                         ogType="article"
                     />
                     <Helmet>

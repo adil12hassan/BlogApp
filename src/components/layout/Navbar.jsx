@@ -5,11 +5,13 @@ import { useUserAuth } from '../../features/user/UserAuthContext'
 
 const navLinks = [
     { href: '#home', label: 'Home' },
-    { href: '#about', label: 'About' },
+    { href: '/about', label: 'About', pagePath: true },
     { href: '/services', label: 'Services', pagePath: true },
-    { href: '#profiles', label: 'Profiles' },
-    { href: '#projects', label: 'Projects' },
+    { href: '/profiles', label: 'Profiles', pagePath: true },
+    { href: '/projects', label: 'Projects', pagePath: true },
     { href: '/blogs', label: 'Blogs', pagePath: true },
+    { href: '/courses', label: 'Courses', pagePath: true },
+    { href: '/books', label: 'Books', pagePath: true },
 ]
 
 const NavItem = ({ href, pagePath, children, isHomePage, closeMenu }) => {
@@ -110,7 +112,7 @@ export default function Navbar() {
 
             {/* Mobile menu */}
             <ul
-                className={`lg:hidden overflow-hidden transition-[max-height] duration-300 ease-in-out bg-surface dark:bg-surface-dark border-t border-border dark:border-border-dark ${menuOpen ? 'max-h-96' : 'max-h-0 border-t-0'
+                className={`lg:hidden overflow-y-auto transition-[max-height] duration-300 ease-in-out bg-surface dark:bg-surface-dark border-t border-border dark:border-border-dark ${menuOpen ? 'max-h-[80vh]' : 'max-h-0 border-t-0'
                     }`}
             >
                 <div className="container-page py-4 flex flex-col gap-1">

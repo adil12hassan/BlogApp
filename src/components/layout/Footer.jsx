@@ -19,8 +19,13 @@ const socialLinks = [
 
 const quickLinks = [
     { href: '#home', label: 'Home' },
-    { href: '#about', label: 'About' },
+    { href: '/about', label: 'About' },
     { href: '#services', label: 'Services' },
+    { href: '/projects', label: 'Projects' },
+    { href: '/profiles', label: 'Profiles' },
+    { href: '/courses', label: 'Courses' },
+    { href: '/books', label: 'Books' },
+    { href: '/blogs', label: 'Blog' },
     { href: 'https://hassan-porfolio-web.vercel.app/', label: 'Portfolio', external: true },
     { href: '#contact', label: 'Contact' },
 ];
@@ -41,8 +46,9 @@ export default function Footer() {
                         HASSAN<span className="text-accent dark:text-accent-dark">.</span>
                     </Link>
                     <p className="mt-4 text-sm leading-relaxed text-ink-soft dark:text-ink-dark-soft max-w-xs">
-                        MERN Stack Developer crafting fast, scalable, and beautifully designed web applications.
+                        Adil Hassan is a full-stack web developer in Faisalabad, Pakistan, building responsive web applications with React, Node.js, and MongoDB.
                     </p>
+                    <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs"><Link to="/privacy" className="text-ink-muted hover:text-accent">Privacy</Link><Link to="/terms" className="text-ink-muted hover:text-accent">Terms</Link><Link to="/cookies" className="text-ink-muted hover:text-accent">Cookies</Link></div>
                     <div className="flex items-center gap-2 mt-5">
                         {socialLinks.map((s) => (
                             <a

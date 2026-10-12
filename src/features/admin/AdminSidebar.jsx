@@ -1,18 +1,12 @@
 import { NavLink, useNavigate } from 'react-router-dom'
+import API_BASE_URL from '../../lib/api'
 
 const links = [
     {
-        to: '/admin/dashboard', label: 'Dashboard', icon: (
+        to: '/admin/dashboard', label: 'Overview', icon: (
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-[18px] w-[18px]">
                 <rect x="3" y="3" width="7" height="7" /><rect x="14" y="3" width="7" height="7" />
                 <rect x="3" y="14" width="7" height="7" /><rect x="14" y="14" width="7" height="7" />
-            </svg>
-        )
-    },
-    {
-        to: '/admin/blog/new', label: 'New Blog', icon: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-[18px] w-[18px]">
-                <path d="M12 5v14M5 12h14" />
             </svg>
         )
     },
@@ -23,14 +17,25 @@ const links = [
             </svg>
         )
     },
+    {
+        to: '/admin/courses', label: 'Courses', icon: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-[18px] w-[18px]"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z" /><path d="M4 5.5v15M8 7h8M8 11h8" /></svg>
+        )
+    },
+    {
+        to: '/admin/books', label: 'Books', icon: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-[18px] w-[18px]"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v18H7.5A2.5 2.5 0 0 0 5 22z" /><path d="M5 4.5v15M9 7h7M9 11h7" /></svg>
+        )
+    },
+    { to: '/admin/projects', label: 'Projects', icon: <i className="fa-solid fa-code w-[18px] text-center" /> },
+    { to: '/admin/profiles', label: 'Profiles', icon: <i className="fa-solid fa-address-card w-[18px] text-center" /> },
 ]
 
 export default function AdminSidebar({ onClose }) {
     const navigate = useNavigate()
 
     function handleLogout() {
-        localStorage.removeItem('cwh_token')
-        navigate('/admin')
+        fetch(`${API_BASE_URL}/auth/logout`, { method: 'POST', credentials: 'include' }).finally(() => navigate('/admin'))
         if (onClose) onClose()
     }
 

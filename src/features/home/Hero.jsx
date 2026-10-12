@@ -1,4 +1,7 @@
 import personImg from '../../assets/person.png';
+import { useEffect, useState } from 'react';
+
+const titles = ['Full-Stack Developer', 'Software Engineer', 'JavaScript Developer', "Python Developer", 'MERN Stack Developer', 'AI Developer'];
 
 const stats = [
     { number: '2+', label: 'Experience' },
@@ -14,6 +17,32 @@ const socials = [
 ];
 
 const Hero = () => {
+    const [titleIndex, setTitleIndex] = useState(0);
+    const [displayedTitle, setDisplayedTitle] = useState('');
+    const [isDeleting, setIsDeleting] = useState(false);
+
+    useEffect(() => {
+        const currentTitle = titles[titleIndex];
+        const isTitleComplete = displayedTitle === currentTitle;
+        const delay = isDeleting ? (displayedTitle ? 45 : 350) : (isTitleComplete ? 1200 : 90);
+
+        const timer = window.setTimeout(() => {
+            if (isDeleting) {
+                if (displayedTitle) {
+                    setDisplayedTitle(displayedTitle.slice(0, -1));
+                } else {
+                    setTitleIndex((index) => (index + 1) % titles.length);
+                    setIsDeleting(false);
+                }
+            } else if (isTitleComplete) {
+                setIsDeleting(true);
+            } else {
+                setDisplayedTitle(currentTitle.slice(0, displayedTitle.length + 1));
+            }
+        }, delay);
+
+        return () => window.clearTimeout(timer);
+    }, [displayedTitle, isDeleting, titleIndex]);
     return (
         <section id="home" className="section !pb-16 md:!pt-24">
             <div className="container-page grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
@@ -24,11 +53,14 @@ const Hero = () => {
                         Adil Hassan
                     </h1>
                     <p className="mt-1 text-sm font-semibold tracking-wide text-accent dark:text-accent-dark">
-                        @adil12hassan (adil-12-hassan)
+                        @adil12hassan
                     </p>
-                    <h2 className="mt-3 text-xl sm:text-2xl font-semibold text-ink-soft dark:text-ink-dark-soft">
-                        MERN Stack Developer
+                    <h2 aria-label={titles[titleIndex]} aria-live="off" className="mt-3 min-h-8 text-xl sm:text-2xl font-semibold text-ink-soft dark:text-ink-dark-soft">
+                        <span aria-hidden="true">{displayedTitle}</span>
+                        <span aria-hidden="true" className="ml-1 inline-block animate-pulse">|</span>
+                        <span className="sr-only" aria-live="polite">{titles[titleIndex]}</span>
                     </h2>
+                    <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-ink-muted dark:text-ink-dark-muted md:mx-0">Full-stack web developer based in Faisalabad, Pakistan, building React, Node.js, and MongoDB applications.</p>
 
                     <div className="flex items-center justify-center md:justify-start gap-3 mt-6">
                         {socials.map((s) => (
@@ -40,7 +72,7 @@ const Hero = () => {
 
                     <div className="flex flex-wrap justify-center md:justify-start gap-4 mt-8">
                         <a href="#contact" className="btn-primary">Hire Me</a>
-                        <a href="/AdilCV.pdf" download="Syed_Adil_Hassan_CV.pdf" className="btn-outline">Download CV</a>
+                        <a href="/blogs" className="btn-outline">Read Blogs</a>
                     </div>
 
                     <div className="flex flex-wrap justify-center md:justify-start gap-8 mt-12 pt-8 border-t border-border dark:border-border-dark">

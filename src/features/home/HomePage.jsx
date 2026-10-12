@@ -25,16 +25,47 @@ export default function HomePage() {
     return (
         <>
             <SEOHead
-                title="Adil Hassan | adil12hassan - MERN Stack Developer & Blogger"
-                description="Portfolio and blog of Adil Hassan (adil12hassan). Modern MERN Stack web developer offering responsive web apps, single-page sites, and tech articles."
+                title="Adil Hassan | Full-Stack Web Developer in Faisalabad, Pakistan"
+                description="Meet Adil Hassan (adil12hassan), a full-stack web developer in Faisalabad, Pakistan. Explore React and MERN stack projects, web development services, and practical coding articles."
                 url="/"
+                keywords="Adil Hassan, Adil Hassan web developer, adil12hassan, full-stack developer Faisalabad, web developer Pakistan, MERN stack developer Pakistan, React developer, Node.js developer, MongoDB developer, CodeWithHassan"
+                structuredData={{
+                    "@context": "https://schema.org",
+                    "@graph": [
+                        {
+                            "@type": "WebSite",
+                            "@id": "https://code-with-hassan-phi.vercel.app/#website",
+                            "url": "https://code-with-hassan-phi.vercel.app/",
+                            "name": "CodeWithHassan",
+                            "alternateName": "Adil Hassan Portfolio and Blog",
+                            "inLanguage": "en"
+                        },
+                        {
+                            "@type": "Person",
+                            "@id": "https://code-with-hassan-phi.vercel.app/#adil-hassan",
+                            "name": "Adil Hassan",
+                            "alternateName": ["adil12hassan", "adil-12-hassan"],
+                            "url": "https://code-with-hassan-phi.vercel.app/",
+                            "image": "https://code-with-hassan-phi.vercel.app/profile.png",
+                            "jobTitle": "Full-Stack Web Developer",
+                            "description": "Adil Hassan is a full-stack web developer based in Faisalabad, Pakistan, working with React, Node.js, Express, and MongoDB.",
+                            "sameAs": [
+                                "https://github.com/adil-12-hassan/",
+                                "https://www.linkedin.com/in/adil12hassan/",
+                                "https://www.youtube.com/channel/UCzT4olXB1mfr2Dk6qhy0WEA",
+                                "https://www.instagram.com/adil12hassan/",
+                                "https://twitter.com/adil12hassan"
+                            ]
+                        }
+                    ]
+                }}
             />
             <Navbar />
             <Hero />
-            <About />
+            <About compact />
             <Services />
-            <Profiles />
-            <Projects />
+            <Profiles preview />
+            <Projects preview />
             <Blog />
             <Contact />
             <Footer />

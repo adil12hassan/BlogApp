@@ -1,20 +1,22 @@
-import { createContext, useContext, useEffect, useState } from 'react';
-import { USER_TOKEN_KEY, userRequest } from './userApi';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { userRequest } from './userApi';
 
 const UserAuthContext = createContext(null);
 
 export function UserAuthProvider({ children }) {
     const [user, setUser] = useState(null);
-    const [loading, setLoading] = useState(() => Boolean(localStorage.getItem(USER_TOKEN_KEY)));
+    const [loading, setLoading] = useState(true);
+    const authVersion = useRef(0);
 
     useEffect(() => {
-        if (!localStorage.getItem(USER_TOKEN_KEY)) return;
         let active = true;
+        const initialAuthVersion = authVersion.current;
         userRequest('/users/me')
-            .then((data) => { if (active) setUser(data.user || data); })
+            .then((data) => {
+                if (active && authVersion.current === initialAuthVersion) setUser(data.user || data);
+            })
             .catch(() => {
-                if (!active) return;
-                localStorage.removeItem(USER_TOKEN_KEY);
+                if (!active || authVersion.current !== initialAuthVersion) return;
                 setUser(null);
             })
             .finally(() => { if (active) setLoading(false); });
@@ -26,8 +28,7 @@ export function UserAuthProvider({ children }) {
             method: 'POST',
             body: JSON.stringify(credentials),
         });
-        if (!data.token) throw new Error('The server did not return an authentication token.');
-        localStorage.setItem(USER_TOKEN_KEY, data.token);
+        authVersion.current += 1;
         setUser(data.user || null);
         return data.user || null;
     }
@@ -50,8 +51,9 @@ export function UserAuthProvider({ children }) {
         return updatedUser;
     }
 
-    function logout() {
-        localStorage.removeItem(USER_TOKEN_KEY);
+    async function logout() {
+        await userRequest('/users/logout', { method: 'POST' }).catch(() => {});
+        authVersion.current += 1;
         setUser(null);
     }
 
