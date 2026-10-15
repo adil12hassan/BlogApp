@@ -7,6 +7,59 @@ import SEOHead from '../../components/seo/SEOHead';
 import API_BASE_URL from '../../lib/api';
 import BlogInteractions from './BlogInteractions';
 
+function BlogShareBar({ title }) {
+    const url = window.location.href;
+    const encoded = encodeURIComponent(url);
+    const encodedTitle = encodeURIComponent(title);
+
+    async function copyLink() {
+        try {
+            await navigator.clipboard.writeText(url);
+            // brief visual feedback handled by state below
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        } catch { /* ignore */ }
+    }
+
+    const [copied, setCopied] = useState(false);
+
+    return (
+        <div className="flex flex-wrap items-center gap-3 mt-10 mb-4 pt-8 border-t border-border dark:border-border-dark">
+            <span className="text-sm font-semibold text-ink-soft dark:text-ink-dark-soft mr-1">Share:</span>
+            <a
+                href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encoded}`}
+                target="_blank" rel="noopener noreferrer"
+                className="btn-ghost-icon" title="Share on X / Twitter"
+            >
+                <i className="fa-brands fa-x-twitter" />
+            </a>
+            <a
+                href={`https://www.linkedin.com/shareArticle?mini=true&url=${encoded}&title=${encodedTitle}`}
+                target="_blank" rel="noopener noreferrer"
+                className="btn-ghost-icon" title="Share on LinkedIn"
+            >
+                <i className="fa-brands fa-linkedin-in" />
+            </a>
+            <a
+                href={`https://www.facebook.com/sharer/sharer.php?u=${encoded}`}
+                target="_blank" rel="noopener noreferrer"
+                className="btn-ghost-icon" title="Share on Facebook"
+            >
+                <i className="fa-brands fa-facebook-f" />
+            </a>
+            <button
+                type="button"
+                onClick={copyLink}
+                className={`btn-ghost-icon ${copied ? 'text-emerald-500' : ''}`}
+                title="Copy link"
+            >
+                <i className={`fa-solid ${copied ? 'fa-check' : 'fa-link'}`} />
+            </button>
+            {copied && <span className="text-xs text-emerald-500 font-medium">Link copied!</span>}
+        </div>
+    );
+}
+
 export default function BlogDetail() {
     const { slug } = useParams();
     const [blog, setBlog] = useState(null);
@@ -139,11 +192,19 @@ export default function BlogDetail() {
                         </div>
                     )}
 
-                    <article className="prose prose-neutral dark:prose-invert max-w-none">
-                        <div className="whitespace-pre-wrap leading-relaxed text-ink dark:text-ink-dark-soft">
-                            {blog.content}
-                        </div>
+                    <article className="rich-text max-w-none">
+                        {/* Detect if content is HTML (rich text) or plain text (legacy) */}
+                        {blog.content && blog.content.trim().startsWith('<') ? (
+                            <div dangerouslySetInnerHTML={{ __html: blog.content }} />
+                        ) : (
+                            <div className="whitespace-pre-wrap leading-relaxed text-ink dark:text-ink-dark-soft">
+                                {blog.content}
+                            </div>
+                        )}
                     </article>
+
+                    {/* Share bar */}
+                    <BlogShareBar title={blog.title} />
 
                     <BlogInteractions blog={blog} />
 

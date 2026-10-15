@@ -70,4 +70,68 @@
   .field-input.field-valid {
     @apply border-emerald-400 dark:border-emerald-500;
   }
+
+  /* ── Rich text content (blog posts + RTE editor area) ── */
+  .rich-text h2 {
+    @apply text-2xl font-bold text-ink dark:text-ink-dark mt-8 mb-3;
+  }
+  .rich-text h3 {
+    @apply text-xl font-semibold text-ink dark:text-ink-dark mt-6 mb-2;
+  }
+  .rich-text p {
+    @apply leading-relaxed text-ink dark:text-ink-dark-soft mb-4;
+  }
+  .rich-text ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    @apply mb-4 space-y-1;
+  }
+  .rich-text ol {
+    list-style-type: decimal;
+    padding-left: 1.5rem;
+    @apply mb-4 space-y-1;
+  }
+  .rich-text li {
+    display: list-item;
+    @apply text-ink dark:text-ink-dark-soft leading-relaxed;
+  }
+  .rich-text li > ul {
+    list-style-type: circle;
+    @apply mt-1 mb-0;
+  }
+  .rich-text li > ol {
+    @apply mt-1 mb-0;
+  }
+  .rich-text strong {
+    @apply font-bold text-ink dark:text-ink-dark;
+  }
+  .rich-text em {
+    @apply italic;
+  }
+  .rich-text u {
+    text-decoration: underline;
+  }
+  .rich-text a {
+    @apply text-accent dark:text-accent-dark underline underline-offset-2 hover:opacity-80 transition-opacity;
+  }
+  .rich-text blockquote {
+    @apply border-l-4 border-accent dark:border-accent-dark pl-4 my-4 italic text-ink-soft dark:text-ink-dark-soft;
+  }
+  .rich-text code {
+    @apply font-mono text-sm bg-surface-soft dark:bg-surface-dark-soft text-accent dark:text-accent-dark rounded px-1.5 py-0.5;
+  }
+  .rich-text pre {
+    @apply bg-surface-soft dark:bg-surface-dark-soft rounded-xl p-4 my-4 overflow-x-auto;
+  }
+  .rich-text pre code {
+    @apply bg-transparent p-0 text-ink dark:text-ink-dark;
+  }
+  /* Tiptap placeholder */
+  .rich-text p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    @apply text-ink-muted dark:text-ink-dark-muted;
+    float: left;
+    height: 0;
+    pointer-events: none;
+  }
 }

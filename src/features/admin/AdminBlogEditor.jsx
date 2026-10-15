@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import Navbar from '../../components/layout/Navbar'
 import AdminSidebar from './AdminSidebar'
 import SEOHead from '../../components/seo/SEOHead'
+import RichTextEditor from '../../components/ui/RichTextEditor'
 import API_BASE_URL from '../../lib/api'
 
 export default function AdminBlogEditor() {
@@ -66,6 +67,10 @@ export default function AdminBlogEditor() {
     async function handleSubmit(e) {
         e.preventDefault()
         setError('')
+        if (!formData.content || formData.content === '<p></p>') {
+            setError('Blog content cannot be empty.')
+            return
+        }
         setLoading(true)
 
         try {
@@ -154,14 +159,14 @@ export default function AdminBlogEditor() {
 
                                 <div>
                                     <label className="field-label">Full Content *</label>
-                                    <textarea
-                                        name="content"
-                                        placeholder="Write your full blog content here..."
+                                    <RichTextEditor
                                         value={formData.content}
-                                        onChange={handleChange}
-                                        required
-                                        className="field-input min-h-[240px]"
+                                        onChange={(html) => setFormData((prev) => ({ ...prev, content: html }))}
+                                        placeholder="Write your full blog content here…"
                                     />
+                                    {!formData.content && (
+                                        <p className="text-xs text-red-500 mt-1 hidden" id="content-required">Content is required.</p>
+                                    )}
                                 </div>
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
