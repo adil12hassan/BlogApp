@@ -1,3 +1,5 @@
+import { CardSkeletons } from '../../components/ui/LoadingSkeleton';
+import { publicFetch } from '../../lib/publicCache';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../../components/layout/Navbar';
@@ -24,7 +26,7 @@ export default function CatalogPage({ type }) {
 
     useEffect(() => {
         const controller = new AbortController();
-        fetch(`${API_BASE_URL}/${type}`, { signal: controller.signal })
+        publicFetch(`${API_BASE_URL}/${type}`, { signal: controller.signal })
             .then(async (response) => {
                 const data = await response.json().catch(() => []);
                 if (!response.ok) throw new Error(data.message || `Could not load ${type}.`);
@@ -38,12 +40,12 @@ export default function CatalogPage({ type }) {
     return <>
         <SEOHead title={`${config.title} | Adil Hassan`} description={config.description} url={`/${type}`} />
         <Navbar />
-        <main className="min-h-[60vh]">
+        <main id="main-content" tabIndex={-1} className="min-h-[60vh]">
             <header className="bg-surface-soft py-16 dark:bg-surface-dark-soft md:py-24">
                 <div className="container-page"><p className="section-eyebrow">Learn and explore</p><h1 className="text-4xl font-extrabold tracking-tight text-ink dark:text-ink-dark md:text-6xl">{config.title}</h1><p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft dark:text-ink-dark-soft md:text-lg">{config.description}</p></div>
             </header>
             <section className="container-page py-12 md:py-16">
-                {loading && <p className="text-sm text-ink-muted dark:text-ink-dark-muted">Loading {type}…</p>}
+                {loading && <CardSkeletons />}
                 {error && <p role="alert" className="card p-6 text-sm text-red-600">{error}</p>}
                 {!loading && !error && items.length === 0 && <div className="card p-10 text-center"><h2 className="text-xl font-bold">No {type} yet</h2><p className="mt-2 text-sm text-ink-muted dark:text-ink-dark-muted">{config.empty}</p></div>}
                 {!loading && !error && items.length > 0 && <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

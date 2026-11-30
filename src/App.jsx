@@ -1,38 +1,42 @@
 import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
-import { useLayoutEffect } from 'react';
+import { lazy, Suspense, useLayoutEffect } from 'react';
+import LoadingSkeleton from './components/ui/LoadingSkeleton';
+import BackgroundPreloader from './lib/BackgroundPreloader';
+import { publicPageLoaders } from './lib/pageLoaders';
 import { ThemeProvider } from './app/providers/ThemeProvider';
-import HomePage from './features/home/HomePage';
-import AdminLogin from './features/admin/AdminLogin';
-import AdminDashboard from './features/admin/AdminDashboard';
-import AdminBlogManager from './features/admin/AdminBlogManager';
-import AdminBlogEditor from './features/admin/AdminBlogEditor';
+const HomePage = lazy(publicPageLoaders.HomePage);
+const AdminLogin = lazy(() => import('./features/admin/AdminLogin'));
+const AdminDashboard = lazy(() => import('./features/admin/AdminDashboard'));
+const AdminBlogManager = lazy(() => import('./features/admin/AdminBlogManager'));
+const AdminBlogEditor = lazy(() => import('./features/admin/AdminBlogEditor'));
 import ProtectedRoute from './features/admin/ProtectedRoute';
-import BlogDetail from './features/blog/BlogDetail';
-import BlogList from './features/blog/BlogList';
-import ServicesPage from './features/services/ServicesPage';
-import UserLogin from './features/user/UserLogin';
-import UserSignup from './features/user/UserSignup';
+const BlogDetail = lazy(publicPageLoaders.BlogDetail);
+const BlogList = lazy(publicPageLoaders.BlogList);
+const ServicesPage = lazy(publicPageLoaders.ServicesPage);
+const UserLogin = lazy(() => import('./features/user/UserLogin'));
+const UserSignup = lazy(() => import('./features/user/UserSignup'));
 import { UserAuthProvider } from './features/user/UserAuthContext';
 import ProtectedUserRoute from './features/user/ProtectedUserRoute';
-import UserLayout from './features/user/UserLayout';
-import UserDashboard from './features/user/UserDashboard';
-import UserBookmarks from './features/user/UserBookmarks';
-import UserLikes from './features/user/UserLikes';
-import UserHistory from './features/user/UserHistory';
-import UserComments from './features/user/UserComments';
-import UserProfile from './features/user/UserProfile';
-import UserSettings from './features/user/UserSettings';
+const UserLayout = lazy(() => import('./features/user/UserLayout'));
+const UserDashboard = lazy(() => import('./features/user/UserDashboard'));
+const UserBookmarks = lazy(() => import('./features/user/UserBookmarks'));
+const UserLikes = lazy(() => import('./features/user/UserLikes'));
+const UserHistory = lazy(() => import('./features/user/UserHistory'));
+const UserComments = lazy(() => import('./features/user/UserComments'));
+const UserProfile = lazy(() => import('./features/user/UserProfile'));
+const UserSettings = lazy(() => import('./features/user/UserSettings'));
 import NotFound from './components/layout/NotFound';
-import LegalPage from './components/layout/LegalPage';
-import CatalogPage from './features/catalog/CatalogPage';
-import CatalogDetailPage from './features/catalog/CatalogDetailPage';
-import AdminCatalogManager from './features/admin/AdminCatalogManager';
-import AdminCatalogEditor from './features/admin/AdminCatalogEditor';
-import AboutPage from './features/home/AboutPage';
-import ProjectsPage from './features/home/ProjectsPage';
-import ProfilesPage from './features/home/ProfilesPage';
-import AdminPortfolioManager from './features/admin/AdminPortfolioManager';
-import AdminPortfolioEditor from './features/admin/AdminPortfolioEditor';
+const LegalPage = lazy(publicPageLoaders.LegalPage);
+const CatalogPage = lazy(publicPageLoaders.CatalogPage);
+const CatalogDetailPage = lazy(publicPageLoaders.CatalogDetailPage);
+const PublicationsPage = lazy(publicPageLoaders.PublicationsPage);
+const AdminCatalogManager = lazy(() => import('./features/admin/AdminCatalogManager'));
+const AdminCatalogEditor = lazy(() => import('./features/admin/AdminCatalogEditor'));
+const AboutPage = lazy(publicPageLoaders.AboutPage);
+const ProjectsPage = lazy(publicPageLoaders.ProjectsPage);
+const ProfilesPage = lazy(publicPageLoaders.ProfilesPage);
+const AdminPortfolioManager = lazy(() => import('./features/admin/AdminPortfolioManager'));
+const AdminPortfolioEditor = lazy(() => import('./features/admin/AdminPortfolioEditor'));
 
 function ScrollManager() {
   const { pathname, hash, key } = useLocation();
@@ -58,6 +62,7 @@ function AppRoutes() {
       <Route path="/about" element={<AboutPage />} />
       <Route path="/projects" element={<ProjectsPage />} />
       <Route path="/profiles" element={<ProfilesPage />} />
+      <Route path="/publications" element={<PublicationsPage />} />
       <Route path="/courses" element={<CatalogPage type="courses" />} />
       <Route path="/courses/:slug" element={<CatalogDetailPage type="courses" />} />
       <Route path="/books" element={<CatalogPage type="books" />} />
@@ -133,7 +138,10 @@ export default function App() {
       <BrowserRouter>
         <ScrollManager />
         <UserAuthProvider>
-          <AppRoutes />
+          <Suspense fallback={<LoadingSkeleton />}>
+            <AppRoutes />
+            <BackgroundPreloader />
+          </Suspense>
         </UserAuthProvider>
       </BrowserRouter>
     </ThemeProvider>

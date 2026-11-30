@@ -1,3 +1,5 @@
+import { CardSkeletons } from '../../components/ui/LoadingSkeleton';
+import { publicFetch } from '../../lib/publicCache';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import API_BASE_URL from '../../lib/api';
@@ -11,7 +13,7 @@ export default function Profiles({ preview = false }) {
 
     useEffect(() => {
         const controller = new AbortController();
-        fetch(`${API_BASE_URL}/profiles${preview ? '?limit=3' : ''}`, { signal: controller.signal })
+        publicFetch(`${API_BASE_URL}/profiles`, { signal: controller.signal })
             .then(async (response) => {
                 const data = await response.json().catch(() => []);
                 if (!response.ok) throw new Error(data.message || 'Could not load profiles.');
@@ -26,7 +28,7 @@ export default function Profiles({ preview = false }) {
     return <section id="profiles" className="section bg-surface-soft dark:bg-surface-dark-soft">
         <div className="container-page">
             <SectionTitle heading="My" accent="Profiles" />
-            {loading && <p className="text-center text-sm text-ink-muted">Loading profiles…</p>}
+            {loading && <CardSkeletons />}
             {error && <p role="alert" className="mb-6 text-center text-sm text-red-500">{error}</p>}
             {!loading && !error && profiles.length === 0 && <p className="text-center text-sm text-ink-muted">Profiles will appear here soon.</p>}
             {visibleProfiles.length > 0 && <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">{visibleProfiles.map((profile) => <EntryCard key={profile._id} category={profile.category || 'Profile'} title={profile.title} desc={profile.description} icon={profile.icon} link={profile.url} linkLabel="Open profile" />)}</div>}

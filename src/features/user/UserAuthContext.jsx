@@ -1,7 +1,7 @@
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { userRequest } from './userApi';
 
-const UserAuthContext = createContext(null);
+import { UserAuthContext } from './useUserAuth';
 
 export function UserAuthProvider({ children }) {
     const [user, setUser] = useState(null);
@@ -59,10 +59,4 @@ export function UserAuthProvider({ children }) {
 
     const value = { user, loading, login, register, updateProfile, logout };
     return <UserAuthContext.Provider value={value}>{children}</UserAuthContext.Provider>;
-}
-
-export function useUserAuth() {
-    const context = useContext(UserAuthContext);
-    if (!context) throw new Error('useUserAuth must be used within UserAuthProvider.');
-    return context;
 }

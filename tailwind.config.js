@@ -14,10 +14,10 @@ export default {
         ink: {
           DEFAULT: '#0f1419',
           soft: '#4b5563',
-          muted: '#8892a0',
+          muted: '#647080',
           dark: '#f4f5f7',
           'dark-soft': '#c3c9d1',
-          'dark-muted': '#7d8590',
+          'dark-muted': '#a0a8b4',
         },
         border: {
           DEFAULT: '#e7e9ed',

@@ -1,3 +1,4 @@
+import LoadingSkeleton from '../../components/ui/LoadingSkeleton';
 import { useState, useEffect } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import Navbar from '../../components/layout/Navbar'
@@ -128,7 +129,7 @@ export default function AdminBlogEditor() {
                     )}
 
                     {loading && !formData.title && isEditMode ? (
-                        <p className="text-ink-muted dark:text-ink-dark-muted">Loading blog details...</p>
+                        <LoadingSkeleton />
                     ) : (
                         <div className="card p-6 md:p-8 max-w-3xl">
                             <form onSubmit={handleSubmit} className="space-y-6">

@@ -1,3 +1,5 @@
+import { CardSkeletons } from '../../components/ui/LoadingSkeleton';
+import { publicFetch } from '../../lib/publicCache';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import API_BASE_URL from '../../lib/api';
@@ -12,7 +14,7 @@ export default function Blog() {
     useEffect(() => {
         const fetchPublishedBlogs = async () => {
             try {
-                const res = await fetch(`${API_BASE_URL}/blogs`);
+                const res = await publicFetch(`${API_BASE_URL}/blogs`);
                 const data = await res.json();
                 if (res.ok) {
                     const recentFirst = [...data].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
@@ -36,14 +38,14 @@ export default function Blog() {
                 <SectionTitle heading="Latest" accent="Blogs" />
 
                 {loading && (
-                    <p className="text-center text-ink-muted dark:text-ink-dark-muted">Loading blogs...</p>
+                    <CardSkeletons />
                 )}
 
                 {error && (
                     <p className="text-center text-red-500 mb-6">{error}</p>
                 )}
 
-                {!loading && blogs.length === 0 && (
+                {!loading && !error && blogs.length === 0 && (
                     <p className="text-center text-ink-muted dark:text-ink-dark-muted">No blogs published yet. Stay tuned!</p>
                 )}
 

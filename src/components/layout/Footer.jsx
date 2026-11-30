@@ -23,10 +23,8 @@ const quickLinks = [
     { href: '#services', label: 'Services' },
     { href: '/projects', label: 'Projects' },
     { href: '/profiles', label: 'Profiles' },
-    { href: '/courses', label: 'Courses' },
-    { href: '/books', label: 'Books' },
+    { href: '/publications', label: 'Publications' },
     { href: '/blogs', label: 'Blog' },
-    { href: 'https://hassan-porfolio-web.vercel.app/', label: 'Portfolio', external: true },
     { href: '#contact', label: 'Contact' },
 ];
 

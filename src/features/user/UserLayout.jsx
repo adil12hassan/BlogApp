@@ -1,6 +1,6 @@
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import ThemeToggle from '../../components/ui/ThemeToggle';
-import { useUserAuth } from './UserAuthContext';
+import { useUserAuth } from './useUserAuth';
 import UserSidebar from './UserSidebar';
 
 const pageTitles = {

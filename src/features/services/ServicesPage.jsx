@@ -12,7 +12,7 @@ export default function ServicesPage() {
         <>
             <SEOHead title="Web Development Services | Adil Hassan" description="Hire Adil Hassan for React frontend development, Node.js and Express APIs, MongoDB database design, and full-stack web applications in Pakistan." url="/services" keywords="Adil Hassan web development services, React developer Pakistan, Node.js developer Pakistan, MERN stack development, MongoDB database design, REST API development, Faisalabad web developer" />
             <Navbar />
-            <main>
+            <main id="main-content" tabIndex={-1}>
                 <section className="bg-surface-soft py-16 dark:bg-surface-dark-soft md:py-24">
                     <div className="container-page max-w-4xl text-center">
                         <p className="section-eyebrow">Work with me</p>

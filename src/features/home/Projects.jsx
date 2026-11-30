@@ -1,3 +1,5 @@
+import { CardSkeletons } from '../../components/ui/LoadingSkeleton';
+import { publicFetch } from '../../lib/publicCache';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import API_BASE_URL from '../../lib/api';
@@ -11,7 +13,7 @@ export default function Projects({ preview = false }) {
 
     useEffect(() => {
         const controller = new AbortController();
-        fetch(`${API_BASE_URL}/projects${preview ? '?limit=3' : ''}`, { signal: controller.signal })
+        publicFetch(`${API_BASE_URL}/projects`, { signal: controller.signal })
             .then(async (response) => {
                 const data = await response.json().catch(() => []);
                 if (!response.ok) throw new Error(data.message || 'Could not load projects.');
@@ -26,7 +28,7 @@ export default function Projects({ preview = false }) {
     return <section id="projects" className="section">
         <div className="container-page">
             <SectionTitle heading="My" accent="Projects" />
-            {loading && <p className="text-center text-sm text-ink-muted">Loading projects…</p>}
+            {loading && <CardSkeletons />}
             {error && <p role="alert" className="mb-6 text-center text-sm text-red-500">{error}</p>}
             {!loading && !error && projects.length === 0 && <p className="text-center text-sm text-ink-muted">Projects will appear here soon.</p>}
             {visibleProjects.length > 0 && <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">{visibleProjects.map((project) => <EntryCard key={project._id} category={project.category || 'Project'} title={project.title} desc={project.description} image={project.image} link={project.demoUrl || project.repositoryUrl} linkLabel={project.demoUrl ? 'View live project' : 'View repository'} />)}</div>}

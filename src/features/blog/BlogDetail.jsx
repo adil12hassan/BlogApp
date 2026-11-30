@@ -1,3 +1,4 @@
+import { publicFetch } from '../../lib/publicCache';
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -7,21 +8,60 @@ import SEOHead from '../../components/seo/SEOHead';
 import API_BASE_URL from '../../lib/api';
 import BlogInteractions from './BlogInteractions';
 
+// ── Skeleton ────────────────────────────────────────────────────────────────
+function Pulse({ className = '' }) {
+    return <div className={`animate-pulse rounded-lg bg-surface-soft dark:bg-surface-dark-soft ${className}`} />;
+}
+
+function BlogDetailSkeleton() {
+    return (
+        <>
+            <Navbar />
+            <main id="main-content" tabIndex={-1} className="section !pb-16">
+                <div className="container-page max-w-3xl">
+                    {/* Date + tags row */}
+                    <div className="flex gap-3 mb-4">
+                        <Pulse className="h-4 w-24" />
+                        <Pulse className="h-4 w-16 rounded-full" />
+                        <Pulse className="h-4 w-16 rounded-full" />
+                    </div>
+                    {/* Title */}
+                    <Pulse className="h-10 w-full mb-3" />
+                    <Pulse className="h-10 w-4/5 mb-5" />
+                    {/* Description */}
+                    <Pulse className="h-5 w-full mb-2" />
+                    <Pulse className="h-5 w-3/4 mb-8" />
+                    {/* Cover image */}
+                    <Pulse className="w-full aspect-[16/7] rounded-2xl mb-10" />
+                    {/* Body paragraphs */}
+                    {[1, 0.9, 1, 0.85, 1, 0.75].map((w, i) => (
+                        <Pulse key={i} className={`h-4 mb-3`} style={{ width: `${w * 100}%` }} />
+                    ))}
+                    <div className="mt-6 mb-3"><Pulse className="h-7 w-56" /></div>
+                    {[1, 0.95, 0.8, 1, 0.7].map((w, i) => (
+                        <Pulse key={i} className={`h-4 mb-3`} style={{ width: `${w * 100}%` }} />
+                    ))}
+                </div>
+            </main>
+            <Footer />
+        </>
+    );
+}
+
+// ── Share bar ────────────────────────────────────────────────────────────────
 function BlogShareBar({ title }) {
     const url = window.location.href;
     const encoded = encodeURIComponent(url);
     const encodedTitle = encodeURIComponent(title);
+    const [copied, setCopied] = useState(false);
 
     async function copyLink() {
         try {
             await navigator.clipboard.writeText(url);
-            // brief visual feedback handled by state below
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
         } catch { /* ignore */ }
     }
-
-    const [copied, setCopied] = useState(false);
 
     return (
         <div className="flex flex-wrap items-center gap-3 mt-10 mb-4 pt-8 border-t border-border dark:border-border-dark">
@@ -60,6 +100,7 @@ function BlogShareBar({ title }) {
     );
 }
 
+// ── Main component ───────────────────────────────────────────────────────────
 export default function BlogDetail() {
     const { slug } = useParams();
     const [blog, setBlog] = useState(null);
@@ -68,45 +109,46 @@ export default function BlogDetail() {
     const [error, setError] = useState('');
 
     useEffect(() => {
-        const fetchBlogAndRecent = async () => {
+        let cancelled = false;
+
+        async function fetchAll() {
             setLoading(true);
+            setError('');
             try {
-                const blogRes = await fetch(`${API_BASE_URL}/blogs/${slug}`);
-                const blogData = await blogRes.json();
+                // Fetch blog + recent posts in parallel — twice as fast
+                const [blogRes, recentRes] = await Promise.all([
+                    publicFetch(`${API_BASE_URL}/blogs/${slug}`),
+                    publicFetch(`${API_BASE_URL}/blogs`).catch(() => null),
+                ]);
+                const [blogData, recentData] = await Promise.all([
+                    blogRes.json(),
+                    recentRes?.ok ? recentRes.json().catch(() => []) : [],
+                ]);
+
+                if (cancelled) return;
 
                 if (blogRes.ok) {
                     setBlog(blogData);
+                    if (recentRes?.ok && Array.isArray(recentData)) {
+                        const others = recentData.filter((b) => b._id !== blogData._id).slice(0, 3);
+                        setRecentBlogs(others);
+                    }
                 } else {
                     setError(blogData.message || 'Blog not found');
                 }
-
-                const recentRes = await fetch(`${API_BASE_URL}/blogs`);
-                const recentData = await recentRes.json();
-                if (recentRes.ok) {
-                    const otherBlogs = recentData.filter(b => b._id !== blogData._id).slice(0, 3);
-                    setRecentBlogs(otherBlogs);
-                }
             } catch {
-                setError('Could not connect to the server');
+                if (!cancelled) setError('Could not connect to the server');
             } finally {
-                setLoading(false);
+                if (!cancelled) setLoading(false);
             }
-        };
+        }
 
-        fetchBlogAndRecent();
+        fetchAll();
         window.scrollTo(0, 0);
+        return () => { cancelled = true; };
     }, [slug]);
 
-    if (loading) return (
-        <>
-            <Navbar />
-            <div className="section flex flex-col items-center justify-center gap-4 min-h-[50vh]">
-                <div className="h-10 w-10 rounded-full border-2 border-border dark:border-border-dark border-t-accent dark:border-t-accent-dark animate-spin" />
-                <p className="text-ink-muted dark:text-ink-dark-muted">Loading your story...</p>
-            </div>
-            <Footer />
-        </>
-    );
+    if (loading) return <BlogDetailSkeleton />;
 
     if (error) return (
         <>
@@ -167,7 +209,7 @@ export default function BlogDetail() {
                 </>
             )}
             <Navbar />
-            <main className="section !pb-16">
+            <main id="main-content" tabIndex={-1} className="section !pb-16">
                 <div className="container-page max-w-3xl">
                     <header className="mb-8">
                         <div className="flex flex-wrap items-center gap-2 mb-4 text-xs">
@@ -193,7 +235,6 @@ export default function BlogDetail() {
                     )}
 
                     <article className="rich-text max-w-none">
-                        {/* Detect if content is HTML (rich text) or plain text (legacy) */}
                         {blog.content && blog.content.trim().startsWith('<') ? (
                             <div dangerouslySetInnerHTML={{ __html: blog.content }} />
                         ) : (
@@ -203,7 +244,6 @@ export default function BlogDetail() {
                         )}
                     </article>
 
-                    {/* Share bar */}
                     <BlogShareBar title={blog.title} />
 
                     <BlogInteractions blog={blog} />

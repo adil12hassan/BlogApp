@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import UserAuthLayout from './UserAuthLayout';
-import { useUserAuth } from './UserAuthContext';
+import { useUserAuth } from './useUserAuth';
 
 export default function UserSignup() {
     const { register } = useUserAuth();

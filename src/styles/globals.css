@@ -18,15 +18,15 @@
 @layer components {
   /* Layout */
   .container-page {
-    @apply mx-auto w-full max-w-content px-6 md:px-10;
+    @apply mx-auto w-full max-w-content px-4 sm:px-6 md:px-10;
   }
   .section {
-    @apply py-20 md:py-28;
+    @apply py-14 sm:py-20 md:py-24;
   }
 
   /* Section heading, used across all sections */
   .section-title {
-    @apply text-center mb-14;
+    @apply text-center mb-9 md:mb-12;
   }
   .section-title h2 {
     @apply text-3xl md:text-4xl font-extrabold tracking-tight text-ink dark:text-ink-dark;
@@ -49,7 +49,7 @@
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed border border-border dark:border-border-dark text-ink dark:text-ink-dark hover:border-accent hover:text-accent dark:hover:border-accent-dark dark:hover:text-accent-dark;
   }
   .btn-ghost-icon {
-    @apply grid h-10 w-10 place-items-center rounded-full border border-border dark:border-border-dark text-ink-soft dark:text-ink-dark-soft hover:text-accent dark:hover:text-accent-dark hover:border-accent dark:hover:border-accent-dark transition-colors;
+    @apply grid h-11 w-11 place-items-center rounded-full border border-border dark:border-border-dark text-ink-soft dark:text-ink-dark-soft hover:text-accent dark:hover:text-accent-dark hover:border-accent dark:hover:border-accent-dark transition-colors;
   }
 
   /* Cards */
@@ -134,4 +134,30 @@
     height: 0;
     pointer-events: none;
   }
+}
+
+/* Content-shaped loading placeholders; no spinning indicators. */
+.skeleton { background: #e5e7eb; animation: skeleton-pulse 1.6s ease-in-out infinite; }
+.dark .skeleton { background: #272b35; }
+@keyframes skeleton-pulse { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+/* Shared interaction and small-screen foundations. */
+@layer base {
+  [hidden] { display: none !important; }
+  :where(section, main)[id] { scroll-margin-top: 6rem; }
+  :where(a, button, input, textarea, select):focus-visible { outline: 3px solid #6366f1; outline-offset: 3px; }
+  :where(button, a) { -webkit-tap-highlight-color: transparent; }
+  :where(h1, h2, h3, p) { overflow-wrap: break-word; }
+  img { max-width: 100%; }
+}
+.skip-link { position: fixed; left: 1rem; top: .5rem; z-index: 100; transform: translateY(-200%); padding: .75rem 1rem; background: #4f46e5; color: white; border-radius: .75rem; }
+.skip-link:focus { transform: translateY(0); }
+@media (max-width: 639px) {
+  .field-input { font-size: 16px; }
+  .btn-primary, .btn-outline { min-height: 44px; }
+  .rich-text { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

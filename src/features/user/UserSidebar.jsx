@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from 'react-router-dom';
-import { useUserAuth } from './UserAuthContext';
+import { useUserAuth } from './useUserAuth';
 
 const links = [
     { to: '/dashboard', label: 'Overview', icon: 'fa-solid fa-grid-2', end: true },

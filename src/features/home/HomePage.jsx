@@ -25,8 +25,8 @@ export default function HomePage() {
     return (
         <>
             <SEOHead
-                title="Adil Hassan | Full-Stack Web Developer in Faisalabad, Pakistan"
-                description="Meet Adil Hassan (adil12hassan), a full-stack web developer in Faisalabad, Pakistan. Explore React and MERN stack projects, web development services, and practical coding articles."
+                title="Adil Hassan | Full-Stack Developer & Portfolio"
+                description="Explore Adil Hassan's portfolio, React and Node.js projects, web development services, and coding articles. Based in Faisalabad, Pakistan."
                 url="/"
                 keywords="Adil Hassan, Adil Hassan web developer, adil12hassan, full-stack developer Faisalabad, web developer Pakistan, MERN stack developer Pakistan, React developer, Node.js developer, MongoDB developer, CodeWithHassan"
                 structuredData={{
@@ -61,13 +61,15 @@ export default function HomePage() {
                 }}
             />
             <Navbar />
+            <main id="main-content" tabIndex={-1}>
             <Hero />
             <About compact />
             <Services />
             <Profiles preview />
             <Projects preview />
             <Blog />
-            <Contact />
+            <Contact key={location.state?.service || 'general'} />
+            </main>
             <Footer />
         </>
     )

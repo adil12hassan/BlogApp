@@ -1,3 +1,4 @@
+import LoadingSkeleton from '../../components/ui/LoadingSkeleton';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import AdminSidebar from './AdminSidebar';
@@ -98,7 +99,7 @@ export default function AdminCatalogEditor({ type }) {
             <main className="min-w-0 flex-1 p-5 md:p-10">
                 <div className="mb-8"><Link to={`/admin/${type}`} className="text-sm font-semibold text-accent dark:text-accent-dark">← Back to {type}</Link><span> </span><p className="section-eyebrow mt-6">Content management</p><h1 className="text-3xl font-extrabold text-ink dark:text-ink-dark">{isEditing ? 'Edit' : 'Add'} {singular}</h1></div>
                 {error && <div role="alert" className="mb-6 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400">{error}</div>}
-                {loading ? <p className="card p-8 text-sm text-ink-muted">Loading {singular}…</p> : <form onSubmit={submit} className="card max-w-3xl space-y-6 p-6 md:p-8">
+                {loading ? <LoadingSkeleton /> : <form onSubmit={submit} className="card max-w-3xl space-y-6 p-6 md:p-8">
                     {fields.map((field) => {
                         const publishLinkRequired = form.isPublished && field.name === (type === 'courses' ? 'enrollmentUrl' : 'purchaseUrl');
                         return <div key={field.name}><label htmlFor={field.name} className="field-label">{field.label}{field.required || publishLinkRequired ? ' *' : ''}</label>{field.multiline ? <textarea id={field.name} name={field.name} value={form[field.name] || ''} onChange={change} required={field.required} maxLength={field.name === 'content' && type === 'books' ? 20000 : field.maxLength} rows={field.name === 'content' ? 9 : 3} className="field-input" /> : field.type === 'select' ? <select id={field.name} name={field.name} value={form[field.name] || ''} onChange={change} className="field-input">{field.options.map((option) => <option key={option}>{option}</option>)}</select> : <input id={field.name} name={field.name} type={field.type || 'text'} value={form[field.name] ?? ''} onChange={change} required={field.required || publishLinkRequired} maxLength={field.name === 'content' && type === 'books' ? 20000 : field.maxLength} min={field.min} step={field.type === 'number' ? '1' : undefined} className="field-input" />}</div>;

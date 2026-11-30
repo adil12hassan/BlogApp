@@ -1,14 +1,14 @@
-import { useEffect, useState } from 'react';
-import { useUserAuth } from './UserAuthContext';
+import { useState } from 'react';
+import { useUserAuth } from './useUserAuth';
 
 export default function UserProfile() {
     const { user, updateProfile } = useUserAuth();
-    const [name, setName] = useState(user?.name || '');
+    const [nameDraft, setName] = useState(null);
+    const name = nameDraft ?? user?.name ?? '';
     const [profileImage, setProfileImage] = useState(user?.profileImage || '');
     const [status, setStatus] = useState({ message: '', error: false });
     const [saving, setSaving] = useState(false);
 
-    useEffect(() => { setName(user?.name || ''); }, [user?.name]);
 
     async function handleSubmit(event) {
         event.preventDefault();

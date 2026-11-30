@@ -46,7 +46,7 @@ export default function LegalPage({ type }) {
   return <>
     <SEOHead title={page.title} description={page.description} url={`/${type}`} />
     <Navbar />
-    <main className="container-page min-h-[55vh] py-12 md:py-16">
+    <main id="main-content" tabIndex={-1} className="container-page min-h-[55vh] py-12 md:py-16">
       <article className="card mx-auto max-w-3xl p-6 md:p-12">
         <p className="section-eyebrow">CodeWithHassan policies</p>
         <h1 className="text-3xl font-extrabold text-ink dark:text-ink-dark">{page.title}</h1>

@@ -1,3 +1,5 @@
+import LoadingSkeleton from '../../components/ui/LoadingSkeleton';
+import { publicFetch } from '../../lib/publicCache';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Navbar from '../../components/layout/Navbar';
@@ -28,7 +30,7 @@ export default function CatalogDetailPage({ type }) {
 
     useEffect(() => {
         const controller = new AbortController();
-        fetch(`${API_BASE_URL}/${type}/${encodeURIComponent(slug)}`, { signal: controller.signal })
+        publicFetch(`${API_BASE_URL}/${type}/${encodeURIComponent(slug)}`, { signal: controller.signal })
             .then(async (response) => {
                 const data = await response.json().catch(() => ({}));
                 if (!response.ok) throw new Error(data.message || `Could not load ${config.singular}.`);
@@ -42,9 +44,9 @@ export default function CatalogDetailPage({ type }) {
     return <>
         <SEOHead title={item ? `${item.title} | Adil Hassan` : `${config.singular} | Adil Hassan`} description={item?.description || `Explore ${config.singular} details.`} url={`/${type}/${slug}`} image={image || undefined} />
         <Navbar />
-        <main className="container-page min-h-[60vh] py-10 md:py-16">
+        <main id="main-content" tabIndex={-1} className="container-page min-h-[60vh] py-10 md:py-16">
             <Link to={`/${type}`} className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-accent dark:text-accent-dark"><i className="fa-solid fa-arrow-left" /> All {type}</Link>
-            {loading && <p className="text-sm text-ink-muted dark:text-ink-dark-muted">Loading…</p>}
+            {loading && <LoadingSkeleton />}
             {error && !loading && <div className="card p-8"><h1 className="text-2xl font-bold">Could not load this {config.singular}</h1><p className="mt-2 text-sm text-ink-muted dark:text-ink-dark-muted">{error}</p></div>}
             {item && <article className="mx-auto max-w-4xl">
                 {image && <img src={image} alt={item.title} className="mb-8 max-h-[480px] w-full rounded-3xl object-cover" />}

@@ -1,7 +1,8 @@
+import LoadingSkeleton from '../../components/ui/LoadingSkeleton';
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import API_BASE_URL from '../../lib/api';
-import { useUserAuth } from '../user/UserAuthContext';
+import { useUserAuth } from '../user/useUserAuth';
 import { userRequest } from '../user/userApi';
 
 const dateLabel = (value) => {
@@ -11,6 +12,10 @@ const dateLabel = (value) => {
 
 export default function BlogInteractions({ blog }) {
     const { user, loading: authLoading } = useUserAuth();
+    return <InteractionPanel key={blog?._id + ':' + (user?.id || 'guest') + ':' + authLoading} blog={blog} user={user} authLoading={authLoading} />;
+}
+
+function InteractionPanel({ blog, user, authLoading }) {
     const location = useLocation();
     const navigate = useNavigate();
     const [counts, setCounts] = useState({ up: 0, down: 0 });
@@ -28,12 +33,7 @@ export default function BlogInteractions({ blog }) {
         if (!blog?._id || authLoading) return undefined;
         const controller = new AbortController();
         let active = true;
-        setCommentsLoading(true);
-        setComments([]);
-        setCounts({ up: 0, down: 0 });
-        setReaction(null);
-        setSaved(false);
-        setError('');
+
 
         async function loadInteractions() {
             try {
@@ -197,7 +197,7 @@ export default function BlogInteractions({ blog }) {
             <div className="mt-10">
                 <div className="mb-5 flex items-end justify-between"><div><p className="section-eyebrow !mb-1">Join the conversation</p><h2 className="text-2xl font-extrabold text-ink dark:text-ink-dark">Comments <span className="text-sm font-semibold text-ink-muted dark:text-ink-dark-muted">({comments.length})</span></h2></div></div>
                 {user ? <form onSubmit={createComment} className="card mb-6 p-5"><label htmlFor="new-comment" className="field-label">Write a comment</label><textarea id="new-comment" className="field-input" rows="4" maxLength={2000} placeholder="Share a helpful thought…" value={commentDraft} onChange={(event) => setCommentDraft(event.target.value)} /><div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><span className="text-xs text-ink-muted dark:text-ink-dark-muted">{commentDraft.length} / 2000</span><button type="submit" className="btn-primary !px-5 !py-2.5 text-xs" disabled={!commentDraft.trim() || Boolean(busy)}>{busy === 'comment' ? 'Posting…' : 'Post comment'}<i className="fa-solid fa-paper-plane" /></button></div></form> : <div className="card mb-6 flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between"><p className="text-sm text-ink-soft dark:text-ink-dark-soft">Sign in to add a comment to this article.</p><button type="button" onClick={requestSignIn} className="btn-outline !px-4 !py-2 text-xs">Sign in to comment</button></div>}
-                {commentsLoading ? <p className="py-6 text-sm text-ink-muted dark:text-ink-dark-muted">Loading comments…</p> : comments.length === 0 ? <div className="card p-6 text-center"><p className="font-semibold text-ink dark:text-ink-dark">No comments yet</p><p className="mt-1 text-sm text-ink-muted dark:text-ink-dark-muted">Be the first to share a thought.</p></div> : <div className="space-y-4">{comments.map((comment) => {
+                {commentsLoading ? <LoadingSkeleton /> : comments.length === 0 ? <div className="card p-6 text-center"><p className="font-semibold text-ink dark:text-ink-dark">No comments yet</p><p className="mt-1 text-sm text-ink-muted dark:text-ink-dark-muted">Be the first to share a thought.</p></div> : <div className="space-y-4">{comments.map((comment) => {
                     const isOwner = ownsComment(comment);
                     const isEditing = editingId === comment._id;
                     return <article key={comment._id} className="card p-5">

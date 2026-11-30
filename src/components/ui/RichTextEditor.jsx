@@ -5,7 +5,7 @@ import Link from '@tiptap/extension-link'
 import Placeholder from '@tiptap/extension-placeholder'
 import { useEffect, useCallback } from 'react'
 
-// ── Toolbar button ──────────────────────────────────────────────────────────
+//  Toolbar button 
 function ToolbarBtn({ onClick, active, title, children }) {
     return (
         <button
@@ -27,7 +27,7 @@ function Divider() {
     return <span className="w-px self-stretch bg-border dark:bg-border-dark mx-1" />
 }
 
-// ── Main editor ─────────────────────────────────────────────────────────────
+//  Main editor 
 export default function RichTextEditor({ value, onChange, placeholder = 'Write your blog content here…' }) {
     const editor = useEditor({
         extensions: [
@@ -81,9 +81,9 @@ export default function RichTextEditor({ value, onChange, placeholder = 'Write y
     if (!editor) return null
 
     return (
-        <div className="rounded-xl border border-border dark:border-border-dark overflow-hidden bg-white dark:bg-surface-dark-soft focus-within:ring-2 focus-within:ring-accent/40 dark:focus-within:ring-accent-dark/40 transition-shadow">
-            {/* ── Toolbar ── */}
-            <div className="flex flex-wrap items-center gap-0.5 px-3 py-2 border-b border-border dark:border-border-dark bg-surface-soft dark:bg-surface-dark">
+        <div className="rounded-xl border border-border dark:border-border-dark bg-white dark:bg-surface-dark-soft focus-within:ring-2 focus-within:ring-accent/40 dark:focus-within:ring-accent-dark/40 transition-shadow">
+            {/* ── Toolbar — sticky inside the editor, sits just below the navbar ── */}
+            <div className="sticky top-[65px] z-10 flex flex-wrap items-center gap-0.5 px-3 py-2 border-b border-border dark:border-border-dark bg-surface-soft dark:bg-surface-dark rounded-t-xl">
                 {/* Headings */}
                 <ToolbarBtn
                     onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
@@ -149,34 +149,27 @@ export default function RichTextEditor({ value, onChange, placeholder = 'Write y
                 >
                     <i className="fa-solid fa-list-ol text-xs" />
                 </ToolbarBtn>
-
                 <Divider />
-
                 {/* Block elements */}
                 <ToolbarBtn
                     onClick={() => editor.chain().focus().toggleBlockquote().run()}
                     active={editor.isActive('blockquote')}
-                    title="Blockquote"
-                >
+                    title="Blockquote">
                     <i className="fa-solid fa-quote-left text-xs" />
                 </ToolbarBtn>
                 <ToolbarBtn
                     onClick={() => editor.chain().focus().toggleCodeBlock().run()}
                     active={editor.isActive('codeBlock')}
-                    title="Code block"
-                >
+                    title="Code block">
                     <i className="fa-solid fa-code text-xs" />
                 </ToolbarBtn>
                 <ToolbarBtn
                     onClick={setLink}
                     active={editor.isActive('link')}
-                    title="Insert link"
-                >
+                    title="Insert link">
                     <i className="fa-solid fa-link text-xs" />
                 </ToolbarBtn>
-
                 <Divider />
-
                 {/* History */}
                 <ToolbarBtn
                     onClick={() => editor.chain().focus().undo().run()}
@@ -200,9 +193,8 @@ export default function RichTextEditor({ value, onChange, placeholder = 'Write y
                     {editor.storage.characterCount?.words?.() ?? 0} words
                 </span>
             </div>
-
             {/* ── Editor area ── */}
-            <EditorContent editor={editor} className="px-5 py-4" />
+            <EditorContent editor={editor} className="px-5 py-4 overflow-hidden rounded-b-xl" />
         </div>
     )
 }

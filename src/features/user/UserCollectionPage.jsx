@@ -1,3 +1,4 @@
+import LoadingSkeleton from '../../components/ui/LoadingSkeleton';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getBlogDate } from '../blog/blogUtils';
@@ -59,7 +60,7 @@ export default function UserCollectionPage({ type }) {
     return (
         <div className="space-y-4">
             {(error || actionError) && <div role="alert" className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400">{actionError || error}</div>}
-            {loading ? <div className="card p-7 text-sm text-ink-muted dark:text-ink-dark-muted">Loading your account activity…</div> : items.length === 0 ? <div className="card px-6 py-14 text-center"><div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-xl bg-accent-soft text-accent dark:bg-accent-dark-soft dark:text-accent-dark"><i className={config.icon} /></div><h2 className="font-bold text-ink dark:text-ink-dark">Nothing here yet</h2><p className="mt-2 text-sm text-ink-muted dark:text-ink-dark-muted">{config.empty}</p><Link to="/blogs" className="btn-outline mt-5 !px-4 !py-2.5 text-xs">Explore the blog</Link></div> : <div className="space-y-4">{items.map((item, index) => {
+            {loading ? <LoadingSkeleton /> : items.length === 0 ? <div className="card px-6 py-14 text-center"><div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-xl bg-accent-soft text-accent dark:bg-accent-dark-soft dark:text-accent-dark"><i className={config.icon} /></div><h2 className="font-bold text-ink dark:text-ink-dark">Nothing here yet</h2><p className="mt-2 text-sm text-ink-muted dark:text-ink-dark-muted">{config.empty}</p><Link to="/blogs" className="btn-outline mt-5 !px-4 !py-2.5 text-xs">Explore the blog</Link></div> : <div className="space-y-4">{items.map((item, index) => {
                 const post = resolvePost(item);
                 const itemId = item._id || item.id || index;
                 const commentContent = item.content || item.text || (typeof item.comment === 'string' ? item.comment : item.comment?.content) || '';

@@ -1,3 +1,5 @@
+import { CardSkeletons } from '../../components/ui/LoadingSkeleton';
+import { publicFetch } from '../../lib/publicCache';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../../components/layout/Navbar';
@@ -19,7 +21,7 @@ export default function BlogList() {
         const controller = new AbortController();
         async function loadBlogs() {
             try {
-                const response = await fetch(`${API_BASE_URL}/blogs`, { signal: controller.signal });
+                const response = await publicFetch(`${API_BASE_URL}/blogs`, { signal: controller.signal });
                 const data = await response.json();
                 if (!response.ok) throw new Error(data.message || 'Could not load blog posts.');
                 const posts = Array.isArray(data) ? data : [];
@@ -52,7 +54,7 @@ export default function BlogList() {
         <>
             <SEOHead title="Web Development Blog | Adil Hassan" description="Read Adil Hassan's practical articles about React, JavaScript, Node.js, MongoDB, MERN stack development, and building web projects." url="/blogs" keywords="Adil Hassan blog, adil12hassan articles, web development blog Pakistan, React tutorials, JavaScript articles, Node.js, MongoDB, MERN stack tutorials" />
             <Navbar />
-            <main>
+            <main id="main-content" tabIndex={-1}>
                 <section className="bg-surface-soft py-16 dark:bg-surface-dark-soft md:py-24">
                     <div className="container-page">
                         <p className="section-eyebrow">The blog</p>
@@ -73,7 +75,7 @@ export default function BlogList() {
 
                 <section className="section !pt-12 md:!pt-16">
                     <div className="container-page">
-                        {loading && <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading articles">{Array.from({ length: 6 }, (_, index) => <div key={index} className="card h-80 animate-pulse bg-surface-soft dark:bg-surface-dark-soft" />)}</div>}
+                        {loading && <CardSkeletons count={6} />}
                         {error && <div className="card mx-auto max-w-xl p-8 text-center"><p className="font-semibold text-red-500">{error}</p><button className="btn-outline mt-5" onClick={() => window.location.reload()}>Try again</button></div>}
                         {!loading && !error && visibleBlogs.length > 0 && (
                             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

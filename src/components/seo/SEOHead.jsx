@@ -5,7 +5,7 @@ import { Helmet } from 'react-helmet-async';
  * Handles primary meta tags, Open Graph (OG), Twitter Cards, and canonical links.
  */
 export default function SEOHead({
-  title = "Adil Hassan | Full-Stack Web Developer in Pakistan",
+  title = "Adil Hassan | Full-Stack Developer & Portfolio",
   description = "Adil Hassan (adil12hassan) is a full-stack web developer in Faisalabad, Pakistan, building React, Node.js, and MongoDB websites and applications.",
   url = "https://code-with-hassan-phi.vercel.app",
   image = "https://code-with-hassan-phi.vercel.app/profile.png",

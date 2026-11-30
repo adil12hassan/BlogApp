@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { useUserAuth } from './UserAuthContext';
+import { useUserAuth } from './useUserAuth';
 
 export default function UserSettings() {
     const { logout } = useUserAuth();
