@@ -1,38 +1,104 @@
-import { Link } from 'react-router-dom';
-import ThemeToggle from '../../components/ui/ThemeToggle';
+import { Link } from "react-router-dom";
+import { useReducedMotion } from "motion/react";
+import * as motion from "motion/react-m";
+import {
+  ArrowUpRight,
+  BookOpen,
+  Bookmark,
+  MessageCircle,
+  Code2,
+} from "lucide-react";
+import ThemeToggle from "../../components/ui/ThemeToggle";
+import SEOHead from "../../components/seo/SEOHead";
 
 export default function UserAuthLayout({
-    eyebrow,
-    title,
-    description,
-    panelEyebrow = 'Your reading space',
-    panelTitle = <>Good ideas deserve a place to <span className="text-accent dark:text-accent-dark">stay.</span></>,
-    panelDescription = 'Save useful articles, keep your reading history close, and join the conversation around the things you are learning.',
-    panelFooter = 'Reader account',
-    children,
+  eyebrow,
+  title,
+  description,
+  panelEyebrow = "Your reading space",
+  panelTitle = (
+    <>
+      A little curiosity.
+      <br />A world of <span>possibility.</span>
+    </>
+  ),
+  panelDescription = "Save useful articles, follow your curiosity, and join the conversation. Make yourself at home.",
+  panelFooter = "Reader account",
+  children,
 }) {
-    return (
-        <main className="grid min-h-screen bg-surface dark:bg-surface-dark lg:grid-cols-[1fr_0.9fr]">
-            <section className="relative flex min-h-[38vh] flex-col justify-between overflow-hidden bg-gradient-to-br from-surface-soft via-accent-soft to-surface-soft px-6 py-7 text-ink dark:from-surface-dark dark:via-surface-dark-soft dark:to-surface-dark md:min-h-screen md:px-12 md:py-10">
-                <div className="pointer-events-none absolute -right-28 top-20 h-80 w-80 rounded-full bg-accent/20 blur-3xl dark:bg-accent-dark/20" />
-                <div className="pointer-events-none absolute -bottom-36 -left-16 h-96 w-96 rounded-full bg-indigo-500/10 blur-3xl dark:bg-indigo-400/10" />
-                <Link to="/" className="relative z-10 w-fit text-lg font-extrabold tracking-tight text-ink dark:text-ink-dark">HASSAN<span className="text-accent dark:text-accent-dark">.</span></Link>
-                <div className="relative z-10 my-16 max-w-xl">
-                    <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/20 bg-white/60 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-accent dark:border-accent-dark/20 dark:bg-white/5 dark:text-accent-dark"><i className="fa-solid fa-sparkles" /> {panelEyebrow}</span>
-                    <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-ink dark:text-ink-dark md:text-6xl">{panelTitle}</h1>
-                    <p className="mt-5 max-w-lg leading-relaxed text-ink-soft dark:text-ink-dark-soft">{panelDescription}</p>
-                </div>
-                <p className="relative z-10 text-xs text-ink-muted dark:text-ink-dark-muted">© {new Date().getFullYear()} CodeWithHassan · {panelFooter}</p>
-            </section>
-            <section className="relative flex min-h-[62vh] items-center justify-center bg-surface px-5 py-16 dark:bg-surface-dark md:min-h-screen md:px-10 md:py-12">
-                <div className="absolute right-5 top-5"><ThemeToggle /></div>
-                <div className="w-full max-w-md">
-                    <p className="section-eyebrow">{eyebrow}</p>
-                    <h2 className="text-3xl font-extrabold tracking-tight text-ink dark:text-ink-dark md:text-4xl">{title}</h2>
-                    <p className="mb-8 mt-3 text-sm leading-relaxed text-ink-muted dark:text-ink-dark-muted">{description}</p>
-                    {children}
-                </div>
-            </section>
-        </main>
-    );
+  const reduced = useReducedMotion();
+  return (
+    <main className="auth-layout">
+      <SEOHead title={title} description={description} />
+      <section className="auth-story">
+        <Link to="/" className="auth-brand">
+          <span>
+            <Code2 size={21} />
+          </span>
+          Hassan<span className="brand-period">.</span>
+        </Link>
+        <div className="auth-story-copy">
+          <p className="eyebrow">
+            <span className="tiny-dot" />
+            {panelEyebrow}
+          </p>
+          <h2>{panelTitle}</h2>
+          <p>{panelDescription}</p>
+        </div>
+        <div className="auth-art" aria-hidden="true">
+          <div className="auth-orbit" />
+          <div className="auth-note note-back">
+            <Bookmark size={22} />
+            <span>Worth coming back to.</span>
+            <div />
+            <div />
+          </div>
+          <div className="auth-note note-front">
+            <span className="note-icon">
+              <BookOpen size={24} />
+            </span>
+            <span className="note-label">IDEAS THAT STAY WITH YOU</span>
+            <strong>
+              One good read.
+              <br />A new perspective.
+            </strong>
+            <div className="note-footer">
+              <span>Read. Learn. Build.</span>
+              <ArrowUpRight size={19} />
+            </div>
+          </div>
+          <span className="auth-float">
+            <MessageCircle size={25} />
+          </span>
+        </div>
+        <footer>
+          <span>© {new Date().getFullYear()} Hassan</span>
+          <span>{panelFooter}</span>
+        </footer>
+      </section>
+      <section className="auth-form-panel">
+        <div className="auth-topline">
+          <Link to="/">
+            Back to website <ArrowUpRight size={14} />
+          </Link>
+          <ThemeToggle />
+        </div>
+        <motion.div
+          className="auth-form-card"
+          initial={reduced ? false : { opacity: 0, x: 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <span className="auth-form-icon">
+            <Code2 size={24} />
+          </span>
+          <p className="section-eyebrow">{eyebrow}</p>
+          <h1>{title}</h1>
+          <p className="auth-description">{description}</p>
+          {children}
+        </motion.div>
+        <p className="auth-bottomline">A space for people who love to build.</p>
+      </section>
+    </main>
+  );
 }

@@ -1,5 +1,5 @@
-import UserCollectionPage from './UserCollectionPage';
+import UserCollectionPage from "./UserCollectionPage";
 
 export default function UserHistory() {
-    return <UserCollectionPage type="history" />;
+  return <UserCollectionPage type="history" />;
 }

@@ -1,5 +1,5 @@
-import UserCollectionPage from './UserCollectionPage';
+import UserCollectionPage from "./UserCollectionPage";
 
 export default function UserComments() {
-    return <UserCollectionPage type="comments" />;
+  return <UserCollectionPage type="comments" />;
 }

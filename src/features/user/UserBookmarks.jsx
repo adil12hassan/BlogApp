@@ -1,5 +1,5 @@
-import UserCollectionPage from './UserCollectionPage';
+import UserCollectionPage from "./UserCollectionPage";
 
 export default function UserBookmarks() {
-    return <UserCollectionPage type="saved" />;
+  return <UserCollectionPage type="saved" />;
 }

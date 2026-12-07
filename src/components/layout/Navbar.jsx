@@ -1,153 +1,182 @@
-import { useState, useEffect, useRef } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
-import ThemeToggle from '../ui/ThemeToggle'
-import { useUserAuth } from '../../features/user/useUserAuth'
-
-const navLinks = [
-    { href: '#home', label: 'Home' },
-    { href: '/about', label: 'About', pagePath: true },
-    { href: '/services', label: 'Services', pagePath: true },
-    { href: '/projects', label: 'Projects', pagePath: true },
-    { href: '/blogs', label: 'Blogs', pagePath: true },
-    { href: '/publications', label: 'Publications', pagePath: true },
-]
-
-const NavItem = ({ href, pagePath, children, isHomePage, closeMenu }) => {
-    const className =
-        'block py-2 text-sm font-medium text-ink-soft dark:text-ink-dark-soft hover:text-accent dark:hover:text-accent-dark transition-colors'
-    if (isHomePage && !pagePath && href.startsWith('#')) {
-        return (
-            <li>
-                <a href={href} onClick={closeMenu} className={className}>
-                    {children}
-                </a>
-            </li>
-        )
-    }
-    return (
-        <li>
-            <NavLink to={pagePath ? href : '/'} end={!pagePath} onClick={closeMenu} className={({ isActive }) => `${className} ${isActive ? '!text-accent dark:!text-accent-dark underline underline-offset-8' : ''}`}>
-                {children}
-            </NavLink>
-        </li>
-    )
-}
-
+import { useState, useEffect, useRef } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { ArrowUpRight, Menu, X, UserRound, Code2 } from "lucide-react";
+import { AnimatePresence, useReducedMotion } from "motion/react";
+import * as motion from "motion/react-m";
+import ThemeToggle from "../ui/ThemeToggle";
+import { useUserAuth } from "../../features/user/useUserAuth";
+const links = [
+  ["/", "Home"],
+  ["/about", "About"],
+  ["/projects", "Work"],
+  ["/services", "Services"],
+  ["/blogs", "Writing"],
+  ["/publications", "Publications"],
+];
 export default function Navbar() {
-    const [menuOpen, setMenuOpen] = useState(false)
-    const [scrolled, setScrolled] = useState(false)
-    const navRef = useRef(null)
-    const menuButtonRef = useRef(null)
-    const location = useLocation()
-    const { user } = useUserAuth()
-    const isHomePage = location.pathname === '/'
-
-    const closeMenu = () => setMenuOpen(false)
-
-    useEffect(() => {
-        const handleClickOutside = (event) => {
-            if (navRef.current && !navRef.current.contains(event.target)) {
-                setMenuOpen(false)
-            }
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const dialog = useRef(),
+    toggle = useRef();
+  const reduced = useReducedMotion();
+  const { user } = useUserAuth();
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 20);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    dialog.current?.querySelector("a")?.focus();
+    const keydown = (event) => {
+      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Tab") {
+        const nodes = Array.from(dialog.current.querySelectorAll("a, button")),
+          first = nodes[0],
+          last = nodes.at(-1);
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
         }
-        const onKey = (event) => {
-            if (event.key === 'Escape') { setMenuOpen(false); menuButtonRef.current?.focus() }
-        }
-        if (menuOpen) {
-            document.addEventListener('pointerdown', handleClickOutside)
-            document.addEventListener('keydown', onKey)
-        }
-        return () => {
-            document.removeEventListener('pointerdown', handleClickOutside)
-            document.removeEventListener('keydown', onKey)
-        }
-    }, [menuOpen])
-
-    useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 8)
-        window.addEventListener('scroll', onScroll)
-        return () => window.removeEventListener('scroll', onScroll)
-    }, [])
-
-    return (
-        <nav aria-label="Main navigation"
-            ref={navRef}
-            className={`sticky top-0 z-50 border-b transition-colors duration-300 ${scrolled
-                    ? 'bg-surface/90 dark:bg-surface-dark/90 backdrop-blur-md border-border dark:border-border-dark'
-                    : 'bg-surface dark:bg-surface-dark border-transparent'
-                }`}
-        >
-            <a href="#main-content" className="skip-link" onClick={() => document.getElementById('main-content')?.focus()}>Skip to content</a>
-            <div className="container-page flex items-center justify-between py-4">
-                <Link to="/" className="text-lg font-extrabold tracking-tight text-ink dark:text-ink-dark">
-                    HASSAN<span className="text-accent dark:text-accent-dark">.</span>
-                </Link>
-
-                <ul className="hidden xl:flex items-center gap-6 xl:gap-8">
-                    {navLinks.map((link) => (
-                        <NavItem key={link.href} href={link.href} pagePath={link.pagePath} isHomePage={isHomePage} closeMenu={closeMenu}>
-                            {link.label}
-                        </NavItem>
-                    ))}
-                </ul>
-
-                <div className="hidden xl:flex items-center gap-2 xl:gap-3">
-                    <ThemeToggle />
-                    <Link to={user ? '/dashboard' : '/login'} className="rounded-full px-4 py-2.5 text-xs font-semibold text-ink-soft transition-colors hover:bg-surface-soft hover:text-ink dark:text-ink-dark-soft dark:hover:bg-surface-dark-soft dark:hover:text-ink-dark">
-                        <i className="fa-regular fa-user mr-2" />{user ? 'Dashboard' : 'Sign in'}
-                    </Link>
-                    {isHomePage ? (
-                        <a href="#contact" className="btn-primary !px-5 !py-2.5 text-xs">Let's talk</a>
-                    ) : (
-                        <Link to="/#contact" className="btn-primary !px-5 !py-2.5 text-xs">Let's talk</Link>
-                    )}
-                </div>
-
-                <div className="flex items-center gap-2 xl:hidden">
-                    <ThemeToggle />
-                    <button
-                        ref={menuButtonRef}
-                        type="button"
-                        aria-expanded={menuOpen}
-                        aria-controls="mobile-navigation"
-                        className="grid h-11 w-11 place-items-center rounded-xl border border-border dark:border-border-dark"
-                        onClick={() => setMenuOpen((v) => !v)}
-                        aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
-                    >
-                        <div className="flex flex-col gap-1.5 w-6">
-                            <span className={`h-0.5 w-full bg-ink dark:bg-ink-dark transition-transform duration-200 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
-                            <span className={`h-0.5 w-full bg-ink dark:bg-ink-dark transition-opacity duration-200 ${menuOpen ? 'opacity-0' : ''}`} />
-                            <span className={`h-0.5 w-full bg-ink dark:bg-ink-dark transition-transform duration-200 ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
-                        </div>
-                    </button>
-                </div>
-            </div>
-
-            {/* Mobile menu */}
-            <div id="mobile-navigation" hidden={!menuOpen}
-                className={`xl:hidden overflow-y-auto transition-[max-height] duration-300 ease-in-out bg-surface dark:bg-surface-dark border-t border-border dark:border-border-dark ${menuOpen ? 'max-h-[80vh]' : 'max-h-0 border-t-0'
-                    }`}
-            >
-                <div className="container-page py-4 flex flex-col gap-1">
-                    <ul className="grid gap-2 sm:grid-cols-2">
-                    {navLinks.map((link) => (
-                        <NavItem key={link.href} href={link.href} pagePath={link.pagePath} isHomePage={isHomePage} closeMenu={closeMenu}>
-                            {link.label}
-                        </NavItem>
-                    ))}
-                    </ul>
-                    <div className="pt-3">
-                        <Link to={user ? '/dashboard' : '/login'} onClick={closeMenu} className="mb-3 flex items-center justify-center gap-2 rounded-xl border border-border py-3 text-sm font-semibold text-ink dark:border-border-dark dark:text-ink-dark">
-                            <i className="fa-regular fa-user" />{user ? 'Open dashboard' : 'Sign in'}
-                        </Link>
-                        {isHomePage ? (
-                            <a href="#contact" onClick={closeMenu} className="btn-primary w-full">Let's talk</a>
-                        ) : (
-                            <Link to="/#contact" onClick={closeMenu} className="btn-primary w-full">Let's talk</Link>
-                        )}
-                    </div>
-                </div>
-            </div>
+      }
+    };
+    const desktop = matchMedia("(min-width: 1200px)"),
+      resize = () => {
+        if (desktop.matches) setOpen(false);
+      };
+    desktop.addEventListener("change", resize);
+    document.addEventListener("keydown", keydown);
+    const button = toggle.current;
+    return () => {
+      document.body.style.overflow = previous;
+      document.removeEventListener("keydown", keydown);
+      desktop.removeEventListener("change", resize);
+      button?.focus();
+    };
+  }, [open]);
+  const navItems = links.map(([to, label]) => (
+    <NavLink
+      key={to}
+      end={to === "/"}
+      to={to}
+      onClick={() => setOpen(false)}
+      className={({ isActive }) => (isActive ? "nav-link active" : "nav-link")}
+    >
+      {label}
+    </NavLink>
+  ));
+  return (
+    <header className={"site-header " + (scrolled ? "is-scrolled" : "")}>
+      <a
+        href="#main-content"
+        className="skip-link"
+        onClick={() => document.getElementById("main-content")?.focus()}
+      >
+        Skip to content
+      </a>
+      <div className="container-page nav-inner">
+        <Link to="/" className="wordmark" aria-label="Hassan home">
+          <span className="brand-symbol">
+            <Code2 size={21} />
+          </span>
+          <span>
+            Hassan<span className="brand-period">.</span>
+          </span>
+        </Link>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {navItems}
         </nav>
-    )
+        <div className="nav-tools">
+          <ThemeToggle />
+          <Link
+            className="account-link"
+            to={user ? "/dashboard" : "/login"}
+            aria-label={user ? "Reader dashboard" : "Sign in"}
+          >
+            <UserRound size={18} />
+          </Link>
+          <Link className="nav-cta" to="/#contact">
+            Let’s talk <ArrowUpRight size={16} />
+          </Link>
+          <button
+            ref={toggle}
+            onClick={() => setOpen(true)}
+            className="mobile-toggle"
+            aria-label="Open navigation"
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+          >
+            <Menu size={23} />
+          </button>
+        </div>
+      </div>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className="mobile-overlay"
+            initial={reduced ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setOpen(false)}
+          >
+            <motion.div
+              id="mobile-navigation"
+              ref={dialog}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Site navigation"
+              data-lenis-prevent
+              className="mobile-drawer"
+              initial={reduced ? false : { x: 60 }}
+              animate={{ x: 0 }}
+              exit={{ x: 60 }}
+              transition={{ duration: 0.22 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="drawer-heading">
+                <span className="eyebrow">EXPLORE</span>
+                <button
+                  onClick={() => setOpen(false)}
+                  aria-label="Close navigation"
+                >
+                  <X />
+                </button>
+              </div>
+              <nav aria-label="Mobile navigation">
+                {navItems}
+                <NavLink
+                  to="/profiles"
+                  className="nav-link"
+                  onClick={() => setOpen(false)}
+                >
+                  Profiles
+                </NavLink>
+              </nav>
+              <Link
+                to={user ? "/dashboard" : "/login"}
+                className="btn-outline"
+                onClick={() => setOpen(false)}
+              >
+                {user ? "Your dashboard" : "Reader sign in"}
+                <UserRound size={16} />
+              </Link>
+              <Link
+                to="/#contact"
+                className="btn-primary"
+                onClick={() => setOpen(false)}
+              >
+                Let’s talk <ArrowUpRight size={16} />
+              </Link>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
 }

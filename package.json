@@ -1,5 +1,5 @@
 {
-  "name": "syed",
+  "name": "hassan",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -7,24 +7,39 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test src/lib/*.test.js src/services/*.test.js",
+    "test:e2e": "playwright test",
+    "test:security": "npm run build && playwright test --config playwright.security.config.js"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/space-grotesk": "^5.3.0",
     "@fortawesome/fontawesome-free": "^7.2.0",
-    "@tiptap/extension-link": "3.32.0",
-    "@tiptap/extension-placeholder": "3.32.0",
-    "@tiptap/extension-underline": "3.32.0",
-    "@tiptap/pm": "3.32.0",
-    "@tiptap/react": "3.32.0",
-    "@tiptap/starter-kit": "3.32.0",
+    "@gsap/react": "^2.1.2",
+    "@react-three/fiber": "^9.8.2",
+    "@tiptap/extension-link": "^3.32.0",
+    "@tiptap/extension-placeholder": "^3.32.0",
+    "@tiptap/extension-underline": "^3.32.0",
+    "@tiptap/pm": "^3.32.0",
+    "@tiptap/react": "^3.32.0",
+    "@tiptap/starter-kit": "^3.32.0",
+    "dompurify": "^3.5.1",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "lucide-react": "^1.88.0",
+    "motion": "^15.0.1",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-helmet-async": "^3.0.0",
     "react-hot-toast": "^2.6.0",
-    "react-router-dom": "^7.15.1"
+    "react-router-dom": "^7.15.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/vite": "^4.3.3",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
@@ -35,6 +50,8 @@
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.6.0",
     "postcss": "^8.4.49",
+    "prettier": "^3.10.2",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.3",
     "vite": "^8.0.12"
   }

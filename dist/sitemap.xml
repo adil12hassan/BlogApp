@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://code-with-hassan-phi.vercel.app/</loc>
-    <lastmod>2026-06-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-</urlset>
+<!-- Static routes plus the existing live sitemap of published articles, books and courses. -->
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>https://code-with-hassan-phi.vercel.app/sitemap-pages.xml</loc>
+  </sitemap>
+  <sitemap>
+    <loc>https://code-with-hassan-phi.vercel.app/api/sitemap.xml</loc>
+  </sitemap>
+</sitemapindex>

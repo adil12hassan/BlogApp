@@ -1,5 +1,5 @@
-import UserCollectionPage from './UserCollectionPage';
+import UserCollectionPage from "./UserCollectionPage";
 
 export default function UserLikes() {
-    return <UserCollectionPage type="reactions" />;
+  return <UserCollectionPage type="reactions" />;
 }

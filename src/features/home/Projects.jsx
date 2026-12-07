@@ -1,38 +1,110 @@
-import { CardSkeletons } from '../../components/ui/LoadingSkeleton';
-import { publicFetch } from '../../lib/publicCache';
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import API_BASE_URL from '../../lib/api';
-import SectionTitle from '../../components/ui/SectionTitle';
-import EntryCard from '../../components/ui/EntryCard';
-
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, Code2 } from "lucide-react";
+import usePublicCollection from "../../hooks/usePublicCollection";
+import CollectionState from "../../components/ui/CollectionState";
+import { safeUrl } from "../../lib/safeContent";
 export default function Projects({ preview = false }) {
-    const [projects, setProjects] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState('');
-
-    useEffect(() => {
-        const controller = new AbortController();
-        publicFetch(`${API_BASE_URL}/projects`, { signal: controller.signal })
-            .then(async (response) => {
-                const data = await response.json().catch(() => []);
-                if (!response.ok) throw new Error(data.message || 'Could not load projects.');
-                setProjects(Array.isArray(data) ? data : []);
-            })
-            .catch((fetchError) => { if (fetchError.name !== 'AbortError') setError(fetchError.message); })
-            .finally(() => { if (!controller.signal.aborted) setLoading(false); });
-        return () => controller.abort();
-    }, [preview]);
-
-    const visibleProjects = preview ? projects.slice(0, 3) : projects;
-    return <section id="projects" className="section">
-        <div className="container-page">
-            <SectionTitle heading="My" accent="Projects" />
-            {loading && <CardSkeletons />}
-            {error && <p role="alert" className="mb-6 text-center text-sm text-red-500">{error}</p>}
-            {!loading && !error && projects.length === 0 && <p className="text-center text-sm text-ink-muted">Projects will appear here soon.</p>}
-            {visibleProjects.length > 0 && <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">{visibleProjects.map((project) => <EntryCard key={project._id} category={project.category || 'Project'} title={project.title} desc={project.description} image={project.image} link={project.demoUrl || project.repositoryUrl} linkLabel={project.demoUrl ? 'View live project' : 'View repository'} />)}</div>}
-            {preview && <div className="mt-10 text-center"><Link to="/projects" className="btn-outline">Explore projects<i className="fa-solid fa-arrow-right text-xs" /></Link></div>}
+  const { items, ...state } = usePublicCollection("projects");
+  const [category, setCategory] = useState("All");
+  const categories = [
+    "All",
+    ...new Set(items.map((item) => item.category).filter(Boolean)),
+  ];
+  const filtered = items.filter(
+    (item) => category === "All" || item.category === category,
+  );
+  const visible = preview ? filtered.slice(0, 3) : filtered;
+  return (
+    <section id="projects" className="section projects-section">
+      <div className="container-page">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">01 / SELECTED WORK</p>
+            <h2>
+              Ideas, engineered<span className="accent-dot">.</span>
+            </h2>
+          </div>
+          <div>
+            <p className="section-description">
+              A look at the things I build.
+              <br />
+              Purposeful, practical, and made to last.
+            </p>
+            {preview && (
+              <Link to="/projects" className="text-link">
+                View all projects <ArrowUpRight size={17} />
+              </Link>
+            )}
+          </div>
         </div>
-    </section>;
+        {!preview && categories.length > 1 && (
+          <div className="filter-tabs" aria-label="Project categories">
+            {categories.map((value) => (
+              <button
+                key={value}
+                aria-pressed={value === category}
+                onClick={() => setCategory(value)}
+              >
+                {value}
+              </button>
+            ))}
+          </div>
+        )}
+        <CollectionState {...state} empty={!visible.length} noun="projects" />
+        <div className="project-grid">
+          {visible.map((project, index) => (
+            <article className="project-card" key={project._id}>
+              <div className={"project-image project-tone-" + (index % 3)}>
+                {safeUrl(project.image) ? (
+                  <img
+                    src={safeUrl(project.image)}
+                    alt={project.title}
+                    loading="lazy"
+                    width="640"
+                    height="420"
+                  />
+                ) : (
+                  <Code2 size={68} strokeWidth={1} />
+                )}
+                <span className="project-index">0{index + 1}</span>
+              </div>
+              <div className="project-meta">
+                <span>{project.category || "PROJECT"}</span>
+                <div>
+                  {safeUrl(project.repositoryUrl) && (
+                    <a
+                      href={safeUrl(project.repositoryUrl)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={project.title + " repository"}
+                    >
+                      <i className="fa-brands fa-github" aria-hidden="true" />
+                    </a>
+                  )}
+                  {safeUrl(project.demoUrl) && (
+                    <a
+                      href={safeUrl(project.demoUrl)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={project.title + " live demo"}
+                    >
+                      <ArrowUpRight size={21} />
+                    </a>
+                  )}
+                </div>
+              </div>
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <div className="tech-tags">
+                {project.technologies?.map((tech) => (
+                  <span key={tech}>{tech}</span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

@@ -1,99 +1,52 @@
-# ⚛️ CodeWithHassan Client
+# Hassan frontend
 
-The client is the React/Vite website for the CodeWithHassan portfolio, blog, services, reader accounts, and admin interface. The API is in the sibling `server/` directory.
+React 19 / Vite frontend for the existing MERN application, with Three.js, Lenis, GSAP and Motion. This `client/` directory sits beside `NEW.md`, as requested. The reference backend remains in `../CodeWithHassan/server`; no backend code or production data was changed.
 
-## Requirements
+## Run locally
 
-- Node.js 24.x and npm
-- The API running locally or a deployed API URL
+Requires Node.js 24 and npm.
 
-## Install and run
-
-From this `client/` directory:
-
-```bash
-npm install
-```
-
-Create a `.env` file in this directory:
-
-```env
-VITE_API_URL=http://localhost:5000/api
-```
-
-Start the development server:
-
-```bash
+```sh
+cd client
+npm ci
 npm run dev
 ```
 
-Vite prints the local URL, usually `http://localhost:5173`. In development, `VITE_API_URL` can point to a local API. In production, API requests use the same-origin `/api` proxy configured in `vercel.json` so authentication cookies work reliably.
+Vite prints its URL, normally http://localhost:5173. The review preview currently uses http://127.0.0.1:5174.
+
+For a dedicated preview alongside another Vite session:
+
+```sh
+npm run dev -- --host 127.0.0.1 --port 5174 --strictPort --bypass-lock
+```
+
+API requests use `/api`, proxied to `http://localhost:5000/api` by default. Use `.env.example` as the template for an optional `.env` and restart Vite if the backend target changes. Configure a local/staging backend with a dedicated database before exercising real mutations. Without a running API, the website shows unavailable states and authentication cannot succeed. Test fixtures are only used by Playwright and are never runtime demo data.
+
+Authentication uses cookie sessions, not localStorage tokens. Production API rewrites are preserved in `vercel.json`; this work has not been deployed.
 
 ## Commands
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Start Vite in development mode |
-| `npm run build` | Create a production build in `dist/` |
-| `npm run preview` | Serve the production build locally |
-| `npm run lint` | Run ESLint |
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Local development |
+| `npm run build` | Production assets in `dist/` |
+| `npm run preview` | Serve built assets locally |
+| `npm run lint` | Source lint |
+| `npm test` | API/cache unit tests |
+| `npm run test:e2e -- --workers=1` | Browser regression with intercepted API fixtures |
+| `npm run test:security` | Build and check security scenarios under deployment headers |
+| `npx playwright show-report` | Open latest browser test report |
 
-## Pages and routes
+Browser tests use installed Google Chrome and a dedicated Vite port 5174. Install Chrome or change Playwright's channel to an available supported browser. The test suite never sends real API mutations or emails.
 
-| Route | Description |
-|---|---|
-| `/` | Portfolio homepage; shows a short About section and up to three project/profile cards |
-| `/about` | Full About page |
-| `/projects` | Published project portfolio |
-| `/profiles` | Published external profiles |
-| `/blogs` | Searchable and paginated published blog list |
-| `/blog/:slug` | Public article with reactions, comments, and save controls |
-| `/courses` | Public published course catalog and course details |
-| `/books` | Public published book catalog and book details |
-| `/services` | Service cards, custom quote details, and inquiry path |
-| `/login` | Reader login |
-| `/signup` | Reader account registration |
-| `/dashboard` | Protected reader overview |
-| `/dashboard/saved` | Saved articles |
-| `/dashboard/reactions` | Reader reactions |
-| `/dashboard/history` | Reading history |
-| `/dashboard/comments` | Reader's comments, with edit/delete controls |
-| `/dashboard/profile` | Reader display name and profile details |
-| `/dashboard/settings` | Account actions |
-| `/admin` | Admin login |
-| `/admin/dashboard` | Protected content overview with blog, book, course, project, and profile counts |
-| `/admin/blogs` | Protected blog management |
-| `/admin/courses` | Protected course CRUD and publication controls |
-| `/admin/books` | Protected book CRUD and publication controls |
-| `/admin/projects` | Protected project CRUD and publication controls |
-| `/admin/profiles` | Protected profile CRUD and publication controls |
+## Design and delivery
 
-## How the client is organized
+Midnight blue, cyan and coral are coordinated across public pages, reader/admin authentication, dashboards and editors. A new unfolding glass sculpture replaces the old torus knot. Reduced-motion and unsupported-WebGL users see a static composition. Light mode uses cool mist surfaces and darker accents.
 
-```text
-src/
-├── app/providers/       Theme and app-level providers
-├── components/          Shared layout, SEO, and UI components
-├── features/
-│   ├── admin/            Admin login, dashboard, and blog editor
-│   ├── blog/             Blog listing, detail, and reader interactions
-│   ├── home/             Homepage sections and contact form
-│   ├── services/         Services page
-│   └── user/             Reader auth, protected dashboard, and account pages
-├── lib/                  API base URL configuration
-└── styles/               Global Tailwind styles
-```
+See the [architecture](../docs/v2/FRONTEND_ARCHITECTURE.md), [design system](../docs/v2/DESIGN_SYSTEM.md), [API integration](../docs/v2/API_INTEGRATION.md), [animation system](../docs/v2/ANIMATION_SYSTEM.md), [performance report](../docs/v2/PERFORMANCE_REPORT.md), [test report](../docs/v2/TEST_REPORT.md), and [change manifest](../docs/v2/FILES_CHANGED.md).
 
-## API integration
+Implementation remains local. Real backend session issuance, database persistence and SMTP delivery require separate integration verification.
 
-In development, the client sends requests to `VITE_API_URL` or `http://localhost:5000/api`. In production, `/api` is proxied to the deployed backend by `vercel.json`.
+## Branding, SEO and security
 
-Reader sign-in and account actions use `/api/users/*`. Admin content management uses protected `/api/blogs/*`, `/api/courses/*`, `/api/books/*`, `/api/projects/*`, and `/api/profiles/*` routes. Public catalogs and portfolios expose only published items. Free published course and book text is stored in MongoDB and readable publicly; only admins can create, edit, publish, or remove entries. Contact form submissions use `POST /api/send-email`.
-
-Reader accounts require the server's MongoDB configuration. Reader and admin sessions use separate server-side roles and HttpOnly cookies; authentication tokens are not stored in localStorage. Comment ownership is enforced by the server as well as reflected in the interface.
-
-## Build and deployment
-
-Run `npm run build` to create `dist/`. The included `vercel.json` proxies `/api/*` requests to the backend and rewrites client-side routes to `index.html` so direct visits to paths such as `/blogs` and `/dashboard` load the React app.
-
-Do not commit `.env` files. The client is covered by the repository's proprietary license; third-party packages and media remain under their own licenses.
+See [branding and sitemap details](../docs/v2/SEO_BRANDING.md), [security findings](../docs/v2/SECURITY_REVIEW.md), and [cleanup inventory](../docs/v2/CLEANUP.md). The client dependency scan reported zero known vulnerabilities; the reference backend has outstanding dependency and tracked-environment findings documented in the security report. No backend remediation or deployment was performed.
