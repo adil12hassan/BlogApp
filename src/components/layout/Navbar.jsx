@@ -11,6 +11,7 @@ const links = [
   ["/projects", "Work"],
   ["/services", "Services"],
   ["/blogs", "Writing"],
+  ["/profiles", "Profiles"],
   ["/publications", "Publications"],
 ];
 export default function Navbar() {

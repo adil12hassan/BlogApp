@@ -10,11 +10,11 @@ const DEFAULT_IMAGE = `${SITE_URL}/adil.jpg`;
  */
 export default function SEOHead({
   title = "Adil Hassan | Full-Stack Developer & Portfolio",
-  description = "Adil Hassan (adil12hassan) is a full-stack web developer in Faisalabad, Pakistan, building React, Node.js, and MongoDB websites and applications.",
+  description = "Adil Hassan (adil12hassan) is a full-stack web developer in Pakistan, building React, Node.js, and MongoDB websites and applications.",
   url,
   image = DEFAULT_IMAGE,
-  imageAlt = "Adil Hassan — full-stack web developer",
-  keywords = "Adil Hassan, adil12hassan, Adil Hassan web developer, full-stack web developer Pakistan, MERN stack developer Pakistan, React developer, Node.js developer, Faisalabad web developer",
+  imageAlt = "Adil Hassan - Full-stack Developer",
+  keywords = "Adil Hassan, adil12hassan, Adil Hassan web developer, full-stack web developer Pakistan, MERN stack developer Pakistan, React developer, Node.js developer, web developer",
   structuredData,
   noindex = false,
   ogType = "website",
