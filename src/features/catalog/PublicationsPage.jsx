@@ -21,7 +21,7 @@ const sections = [
   {
     type: "courses",
     title: "Courses",
-    description: "Courses, lessons, and practical learning notes.",
+    description: "Courses curated and recommended by Adil Hassan, with original creator credit.",
     image: (item) => item.image,
     detail: (item) => `/courses/${item.slug}`,
     meta: (item) =>
@@ -191,7 +191,7 @@ export default function PublicationsPage() {
     <>
       <SEOHead
         title="Publications | Adil Hassan"
-        description="Browse books and practical learning notes by Adil Hassan."
+        description="Browse books and courses curated and recommended by Adil Hassan, with original creator credit."
         url="/publications"
       />
       <Navbar />

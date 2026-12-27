@@ -144,20 +144,12 @@ export default function Navbar() {
                 <span className="eyebrow">EXPLORE</span>
                 <button
                   onClick={() => setOpen(false)}
-                  aria-label="Close navigation"
-                >
+                  aria-label="Close navigation">
                   <X />
                 </button>
               </div>
               <nav aria-label="Mobile navigation">
                 {navItems}
-                <NavLink
-                  to="/profiles"
-                  className="nav-link"
-                  onClick={() => setOpen(false)}
-                >
-                  Profiles
-                </NavLink>
               </nav>
               <Link
                 to={user ? "/dashboard" : "/login"}
@@ -170,8 +162,7 @@ export default function Navbar() {
               <Link
                 to="/#contact"
                 className="btn-primary"
-                onClick={() => setOpen(false)}
-              >
+                onClick={() => setOpen(false)}>
                 Let’s talk <ArrowUpRight size={16} />
               </Link>
             </motion.div>

@@ -87,9 +87,18 @@ export default function Projects({ preview = false }) {
                       href={safeUrl(project.demoUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={project.title + " live demo"}
+                      aria-label={
+                        project.title +
+                        (safeUrl(project.demoUrl)?.includes("://github.com/")
+                          ? " GitHub repository"
+                          : " live demo")
+                      }
                     >
-                      <ArrowUpRight size={21} />
+                      {safeUrl(project.demoUrl)?.includes("://github.com/") ? (
+                        <i className="fa-brands fa-github" aria-hidden="true" />
+                      ) : (
+                        <ArrowUpRight size={21} />
+                      )}
                     </a>
                   )}
                 </div>

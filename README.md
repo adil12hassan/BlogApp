@@ -12,7 +12,7 @@ npm ci
 npm run dev
 ```
 
-Vite prints its URL, normally http://localhost:5173. The review preview currently uses https://code-with-hassan-phi.vercel.app/
+Vite prints its URL, normally http://localhost:5173. The review preview currently uses http://127.0.0.1:5174.
 
 For a dedicated preview alongside another Vite session:
 

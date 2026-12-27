@@ -9,17 +9,6 @@
   <url><loc>https://code-with-hassan-phi.vercel.app/publications</loc></url>
   <url><loc>https://code-with-hassan-phi.vercel.app/courses</loc></url>
   <url><loc>https://code-with-hassan-phi.vercel.app/books</loc></url>
-  <url><loc>https://code-with-hassan-phi.vercel.app/login</loc></url>
-  <url><loc>https://code-with-hassan-phi.vercel.app/signup</loc></url>
-  <!-- Account URLs are included per the requested non-admin route inventory.
-       They remain protected and noindex; listing them grants no account access. -->
-  <url><loc>https://code-with-hassan-phi.vercel.app/dashboard</loc></url>
-  <url><loc>https://code-with-hassan-phi.vercel.app/dashboard/saved</loc></url>
-  <url><loc>https://code-with-hassan-phi.vercel.app/dashboard/reactions</loc></url>
-  <url><loc>https://code-with-hassan-phi.vercel.app/dashboard/history</loc></url>
-  <url><loc>https://code-with-hassan-phi.vercel.app/dashboard/comments</loc></url>
-  <url><loc>https://code-with-hassan-phi.vercel.app/dashboard/profile</loc></url>
-  <url><loc>https://code-with-hassan-phi.vercel.app/dashboard/settings</loc></url>
   <url><loc>https://code-with-hassan-phi.vercel.app/privacy</loc></url>
   <url><loc>https://code-with-hassan-phi.vercel.app/terms</loc></url>
   <url><loc>https://code-with-hassan-phi.vercel.app/cookies</loc></url>

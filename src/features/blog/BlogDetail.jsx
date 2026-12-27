@@ -277,6 +277,19 @@ export default function BlogDetail() {
                   year: "numeric",
                 })}
               </span>
+              <span className="text-ink-muted dark:text-ink-dark-muted">
+                ·{" "}
+                {Math.max(
+                  1,
+                  Math.round(
+                    String(blog.content || "")
+                      .replace(/<[^>]*>/g, " ")
+                      .split(/\s+/)
+                      .filter(Boolean).length / 200,
+                  ),
+                )}{" "}
+                min read
+              </span>
               {blog.tags &&
                 blog.tags.map((tag, index) => (
                   <span
@@ -307,13 +320,10 @@ export default function BlogDetail() {
           )}
 
           <article className="rich-text max-w-none">
-            {blog.content && blog.content.trim().startsWith("<") ? (
-              <ArticleBody html={blog.content} />
-            ) : (
-              <div className="whitespace-pre-wrap leading-relaxed text-ink dark:text-ink-dark-soft">
-                {blog.content}
-              </div>
-            )}
+            {/* ArticleBody also converts older plain-text posts and
+                normalises legacy HTML, so every published post renders
+                with the same typography. */}
+            <ArticleBody html={blog.content || ""} />
           </article>
 
           <BlogShareBar title={blog.title} />

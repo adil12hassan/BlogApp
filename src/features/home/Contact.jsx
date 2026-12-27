@@ -27,7 +27,7 @@ const contactInfo = [
 
 const socials = [
   {
-    href: "https://github.com/adil-12-hassan/",
+    href: "https://github.com/adil12hassan/",
     icon: "fa-brands fa-github",
     label: "GitHub",
   },

@@ -124,6 +124,74 @@
   .rich-text pre code {
     @apply bg-transparent p-0 text-ink dark:text-ink-dark;
   }
+  .rich-text h1 {
+    @apply text-3xl font-extrabold text-ink dark:text-ink-dark mt-8 mb-3;
+  }
+  .rich-text h4 {
+    @apply text-lg font-semibold text-ink dark:text-ink-dark mt-5 mb-2;
+  }
+  .rich-text h5,
+  .rich-text h6 {
+    @apply text-base font-semibold text-ink dark:text-ink-dark mt-4 mb-2;
+  }
+  .rich-text > :first-child {
+    margin-top: 0;
+  }
+  .rich-text li > p {
+    @apply mb-1;
+  }
+  .rich-text blockquote p {
+    @apply mb-2;
+  }
+  .rich-text hr {
+    @apply my-8 border-border dark:border-border-dark;
+  }
+  .rich-text img {
+    @apply max-w-full h-auto rounded-xl my-5 mx-auto block;
+  }
+  .rich-text figure {
+    @apply my-5;
+  }
+  .rich-text figcaption {
+    @apply text-sm text-center text-ink-muted dark:text-ink-dark-muted mt-2;
+  }
+  .rich-text .table-scroll {
+    @apply overflow-x-auto my-5 rounded-xl border border-border dark:border-border-dark;
+  }
+  .rich-text table {
+    @apply w-full border-collapse text-sm;
+    min-width: 480px;
+  }
+  .rich-text th {
+    @apply bg-surface-soft dark:bg-surface-dark-soft font-semibold text-left text-ink dark:text-ink-dark px-4 py-2.5 border-b border-border dark:border-border-dark;
+  }
+  .rich-text td {
+    @apply px-4 py-2.5 align-top text-ink dark:text-ink-dark-soft border-b border-border dark:border-border-dark;
+  }
+  .rich-text tr:last-child td {
+    border-bottom: 0;
+  }
+  .rich-text pre {
+    line-height: 1.65;
+  }
+  .rich-text pre code {
+    @apply text-sm;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .rich-text a {
+    overflow-wrap: anywhere;
+  }
+  /* Tiptap editor table affordances (admin only, harmless in articles) */
+  .rich-text .selectedCell {
+    @apply bg-accent/10 dark:bg-accent-dark/20;
+  }
+  .rich-text .tableWrapper {
+    @apply overflow-x-auto my-4;
+  }
+  .article-toc-sub {
+    padding-left: 1rem;
+  }
   /* Tiptap placeholder */
   .rich-text p.is-editor-empty:first-child::before {
     content: attr(data-placeholder);

@@ -12,7 +12,7 @@ const copy = {
     singular: "course",
     title: "Courses",
     description:
-      "Explore practical courses by Adil Hassan on web development, programming, and building modern applications.",
+      "Explore practical courses curated and recommended by Adil Hassan on web development, programming, and building modern applications. Each course keeps its original creator credit.",
     empty: "New courses will appear here when they are published.",
     image: (item) => item.image,
   },
@@ -20,7 +20,7 @@ const copy = {
     singular: "book",
     title: "Books",
     description:
-      "Browse books and learning resources by Adil Hassan, including free and paid titles.",
+      "Browse books and learning resources curated by Adil Hassan, including free and paid titles. Each book keeps its original author credit.",
     empty: "New books will appear here when they are published.",
     image: (item) => item.coverImage,
   },

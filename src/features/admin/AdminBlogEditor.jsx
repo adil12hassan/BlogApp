@@ -7,23 +7,65 @@ import AdminSidebar from "./AdminSidebar";
 import SEOHead from "../../components/seo/SEOHead";
 import RichTextEditor from "../../components/ui/RichTextEditor";
 import API_BASE_URL from "../../lib/api";
+import ArticleBody from "../blog/ArticleBody";
+import { safeUrl } from "../../lib/safeContent";
 
 export default function AdminBlogEditor() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [showPreview, setShowPreview] = useState(false);
+  const [draftSavedAt, setDraftSavedAt] = useState(null);
+  const draftKey = `blog-editor-draft-${id || "new"}`;
   const isEditMode = !!id;
 
-  const [formData, setFormData] = useState({
-    title: "",
-    description: "",
-    content: "",
-    thumbnail: "",
-    coverImage: "",
-    tags: "",
-    isPublished: false,
+  const [formData, setFormData] = useState(() => {
+    const empty = {
+      title: "",
+      description: "",
+      content: "",
+      thumbnail: "",
+      coverImage: "",
+      tags: "",
+      isPublished: false,
+    };
+    // Restore a locally auto-saved draft for a new post, so a closed tab
+    // or a crashed browser never eats a half-written blog.
+    if (!id) {
+      try {
+        const saved = window.localStorage.getItem(
+          "blog-editor-draft-new",
+        );
+        const parsed = saved ? JSON.parse(saved) : null;
+        if (parsed?.formData?.title || parsed?.formData?.content) {
+          return { ...empty, ...parsed.formData };
+        }
+      } catch {
+        /* local draft is best-effort only */
+      }
+    }
+    return empty;
   });
+
+  // Auto-save every change locally (debounced). Cleared after a
+  // successful save to the server.
+  useEffect(() => {
+    if (!formData.title && !formData.content) return;
+    const timer = window.setTimeout(() => {
+      try {
+        const savedAt = new Date().toISOString();
+        window.localStorage.setItem(
+          draftKey,
+          JSON.stringify({ formData, savedAt }),
+        );
+        setDraftSavedAt(savedAt);
+      } catch {
+        /* storage full/unavailable: writing continues without autosave */
+      }
+    }, 800);
+    return () => window.clearTimeout(timer);
+  }, [formData, draftKey]);
 
   useEffect(() => {
     async function fetchBlog() {
@@ -110,6 +152,11 @@ export default function AdminBlogEditor() {
         return;
       }
 
+      try {
+        window.localStorage.removeItem(draftKey);
+      } catch {
+        /* ignore */
+      }
       navigate("/admin/dashboard");
     } catch {
       setError("Server not reachable. Make sure backend is running.");
@@ -148,7 +195,7 @@ export default function AdminBlogEditor() {
           {loading && !formData.title && isEditMode ? (
             <LoadingSkeleton />
           ) : (
-            <div className="card p-6 md:p-8 max-w-3xl">
+            <div className="card p-6 md:p-8 max-w-4xl">
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
                   <label className="field-label">Blog Title *</label>
@@ -173,10 +220,62 @@ export default function AdminBlogEditor() {
                     required
                     className="field-input min-h-[90px]"
                   />
+                  <p className="text-xs text-ink-muted dark:text-ink-dark-muted mt-1">
+                    {formData.description.length} characters — around
+                    120-160 reads best on cards and search results.
+                  </p>
                 </div>
 
                 <div>
-                  <label className="field-label">Full Content *</label>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <label className="field-label !mb-0">Full Content *</label>
+                    <div className="flex items-center gap-2">
+                      {draftSavedAt && (
+                        <span className="text-xs text-ink-muted dark:text-ink-dark-muted">
+                          Draft auto-saved locally{" "}
+                          {new Date(draftSavedAt).toLocaleTimeString([], {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                          })}
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setShowPreview((v) => !v)}
+                        className="btn-outline !px-3 !py-1.5 text-xs"
+                      >
+                        {showPreview ? "✏️ Back to writing" : "👁 Preview article"}
+                      </button>
+                    </div>
+                  </div>
+                  {showPreview ? (
+                    <div className="rounded-xl border border-border dark:border-border-dark bg-white dark:bg-surface-dark-soft px-5 py-6 md:px-8">
+                      <h1 className="text-3xl font-extrabold tracking-tight text-ink dark:text-ink-dark mb-3">
+                        {formData.title || "Your title will appear here"}
+                      </h1>
+                      {formData.description && (
+                        <p className="text-lg text-ink-soft dark:text-ink-dark-soft leading-relaxed mb-6">
+                          {formData.description}
+                        </p>
+                      )}
+                      {safeUrl(formData.coverImage || formData.thumbnail) && (
+                        <img
+                          src={safeUrl(formData.coverImage || formData.thumbnail)}
+                          alt={formData.title || "Cover"}
+                          className="w-full h-auto rounded-2xl mb-8"
+                        />
+                      )}
+                      <article className="rich-text max-w-none">
+                        {formData.content ? (
+                          <ArticleBody html={formData.content} />
+                        ) : (
+                          <p className="text-ink-muted dark:text-ink-dark-muted">
+                            Nothing to preview yet — write something first.
+                          </p>
+                        )}
+                      </article>
+                    </div>
+                  ) : (
                   <RichTextEditor
                     value={formData.content}
                     onChange={(html) =>
@@ -184,6 +283,7 @@ export default function AdminBlogEditor() {
                     }
                     placeholder="Write your full blog content here…"
                   />
+                  )}
                   {!formData.content && (
                     <p
                       className="text-xs text-red-500 mt-1 hidden"
@@ -218,6 +318,17 @@ export default function AdminBlogEditor() {
                     />
                   </div>
                 </div>
+
+                {safeUrl(formData.coverImage || formData.thumbnail) && (
+                  <div>
+                    <label className="field-label">Image preview</label>
+                    <img
+                      src={safeUrl(formData.coverImage || formData.thumbnail)}
+                      alt="Cover preview"
+                      className="w-full max-h-56 object-cover rounded-xl border border-border dark:border-border-dark"
+                    />
+                  </div>
+                )}
 
                 <div>
                   <label className="field-label">Tags (comma separated)</label>

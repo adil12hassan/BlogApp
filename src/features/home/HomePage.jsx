@@ -37,14 +37,14 @@ export default function HomePage() {
               "@type": "Person",
               "@id": "https://code-with-hassan-phi.vercel.app/#adil-hassan",
               name: "Adil Hassan",
-              alternateName: ["adil12hassan", "adil-12-hassan"],
+              alternateName: ["adil12hassan"],
               url: "https://code-with-hassan-phi.vercel.app/",
               image: "https://code-with-hassan-phi.vercel.app/adil.jpg",
               jobTitle: "Full-Stack Web Developer",
               description:
                 "Adil Hassan is a full-stack web developer based in Faisalabad, Pakistan, working with React, Node.js, Express, and MongoDB.",
               sameAs: [
-                "https://github.com/adil-12-hassan/",
+                "https://github.com/adil12hassan/",
                 "https://www.linkedin.com/in/adil12hassan/",
                 "https://www.youtube.com/channel/UCzT4olXB1mfr2Dk6qhy0WEA",
                 "https://www.instagram.com/adil12hassan/",
