@@ -8,6 +8,7 @@ import { TableKit } from "@tiptap/extension-table";
 import TextAlign from "@tiptap/extension-text-align";
 import CharacterCount from "@tiptap/extension-character-count";
 import { useEffect, useCallback, useState } from "react";
+import { smartPasteToHtml } from "../../lib/smartPaste.js";
 
 //  Toolbar button
 function ToolbarBtn({ onClick, active, title, children, disabled = false }) {
@@ -106,6 +107,27 @@ export default function RichTextEditor({
       attributes: {
         class: "rich-text min-h-[320px] focus:outline-none",
         "aria-label": "Blog content editor",
+      },
+      // Smart paste: drafts copied from a chat arrive as plain text and
+      // used to lose every heading, code block and table. When the
+      // clipboard has no rich HTML, recognise Markdown, raw HTML code and
+      // plain structured blog text and insert them formatted. Rich HTML
+      // paste and ordinary sentences keep Tiptap's default behaviour.
+      handlePaste: (view, event) => {
+        const clipboard = event.clipboardData;
+        if (!clipboard) return false;
+        if (clipboard.getData("text/html").trim()) return false;
+        const text = clipboard.getData("text/plain");
+        if (!text) return false;
+        // Pasting into a code block means the text is code: leave it raw.
+        if (view.state.selection.$from.parent.type.name === "codeBlock") {
+          return false;
+        }
+        const html = smartPasteToHtml(text);
+        if (!html) return false;
+        event.preventDefault();
+        editor.chain().focus().insertContent(html).run();
+        return true;
       },
     },
   });
@@ -400,8 +422,8 @@ export default function RichTextEditor({
         <span>{characters} characters</span>
         <span>{words ? `≈ ${readingMinutes} min read` : "0 min read"}</span>
         <span className="ml-auto hidden sm:inline">
-          Tip: select text, then use the toolbar — or type ## for a heading,
-          - for a list, &gt; for a quote.
+          Tip: paste a draft copied from a chat and it formats itself —
+          headings, code blocks and tables included.
         </span>
       </div>
     </div>
