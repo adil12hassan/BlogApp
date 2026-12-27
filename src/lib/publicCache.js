@@ -9,7 +9,9 @@ export function invalidatePublicCache() {
 if (typeof window !== "undefined")
   window.addEventListener("cwh:content-changed", invalidatePublicCache);
 const pending = new Map();
-const TTL = 60_000;
+// Matches the blog API's 15s freshness window: a longer tab-local cache
+// would keep showing the pre-edit version after publishing.
+const TTL = 15_000;
 const MAX_ENTRIES = 80;
 let foreground = 0;
 

@@ -56,7 +56,7 @@ test("public cache deduplicates, isolates cancellation, retries failures, and ex
 
     const originalNow = Date.now;
     try {
-      Date.now = () => originalNow() + 61_000;
+      Date.now = () => originalNow() + 16_000;
       await publicFetch("/api/test/list");
       assert.equal(requests, 6);
     } finally {
