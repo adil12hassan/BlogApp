@@ -10,11 +10,11 @@ const DEFAULT_IMAGE = `${SITE_URL}/adil.jpg`;
  */
 export default function SEOHead({
   title = "Adil Hassan | Full-Stack Developer & Portfolio",
-  description = "Adil Hassan (adil12hassan) is a full-stack web developer in Pakistan, building React, Node.js, and MongoDB websites and applications.",
+  description = "Adil Hassan (syedadilhassan) is a full-stack web developer in Pakistan, building React, Node.js, and MongoDB websites and applications.",
   url,
   image = DEFAULT_IMAGE,
   imageAlt = "Adil Hassan - Full-stack Developer",
-  keywords = "Adil Hassan, adil12hassan, Adil Hassan web developer, full-stack web developer Pakistan, MERN stack developer Pakistan, React developer, Node.js developer, web developer",
+  keywords = "Adil Hassan, syedadilhassan, Adil Hassan web developer, full-stack web developer Pakistan, MERN stack developer Pakistan, React developer, Node.js developer, web developer",
   structuredData,
   noindex = false,
   ogType = "website",
@@ -25,7 +25,7 @@ export default function SEOHead({
   const { pathname } = useLocation();
   const cleanTitle = title.includes("Adil Hassan")
     ? title
-    : `${title} | Adil Hassan (adil12hassan)`;
+    : `${title} | Adil Hassan (syedadilhassan)`;
   const canonicalUrl = new URL(url || pathname, SITE_URL).href;
   const imageUrl = new URL(image || DEFAULT_IMAGE, SITE_URL).href;
   const defaultImage = imageUrl === DEFAULT_IMAGE;
@@ -37,7 +37,7 @@ export default function SEOHead({
       <title>{cleanTitle}</title>
       <meta name="description" content={description} />
       <meta name="keywords" content={keywords} />
-      <meta name="author" content="Adil Hassan (adil12hassan)" />
+      <meta name="author" content="Adil Hassan (syedadilhassan)" />
       <meta name="application-name" content="Hassan" />
       <meta name="apple-mobile-web-app-title" content="Hassan" />
       <meta name="theme-color" content="#07182d" />

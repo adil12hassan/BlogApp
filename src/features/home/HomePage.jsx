@@ -21,7 +21,7 @@ export default function HomePage() {
         title="Adil Hassan | Full-Stack Developer & Portfolio"
         description="Explore Adil Hassan's portfolio, React and Node.js projects, web development services, and coding articles. Based in Faisalabad, Pakistan."
         url="/"
-        keywords="Adil Hassan, Adil Hassan web developer, adil12hassan, full-stack developer Faisalabad, web developer Pakistan, MERN stack developer Pakistan, React developer, Node.js developer, MongoDB developer, Hassan"
+        keywords="Adil Hassan, Adil Hassan web developer, syedadilhassan, full-stack developer Faisalabad, web developer Pakistan, MERN stack developer Pakistan, React developer, Node.js developer, MongoDB developer, Hassan"
         structuredData={{
           "@context": "https://schema.org",
           "@graph": [
@@ -37,15 +37,15 @@ export default function HomePage() {
               "@type": "Person",
               "@id": "https://code-with-hassan-phi.vercel.app/#adil-hassan",
               name: "Adil Hassan",
-              alternateName: ["adil12hassan"],
+              alternateName: ["syedadilhassan"],
               url: "https://code-with-hassan-phi.vercel.app/",
               image: "https://code-with-hassan-phi.vercel.app/adil.jpg",
               jobTitle: "Full-Stack Web Developer",
               description:
                 "Adil Hassan is a full-stack web developer based in Faisalabad, Pakistan, working with React, Node.js, Express, and MongoDB.",
               sameAs: [
-                "https://github.com/adil12hassan/",
-                "https://www.linkedin.com/in/adil12hassan/",
+                "https://github.com/syedadilhassan/",
+                "https://www.linkedin.com/in/syedadilhassan/",
                 "https://www.youtube.com/channel/UCzT4olXB1mfr2Dk6qhy0WEA",
                 "https://www.instagram.com/adil12hassan/",
                 "https://twitter.com/adil12hassan",

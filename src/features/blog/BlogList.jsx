@@ -80,7 +80,7 @@ export default function BlogList() {
         title="Web Development Blog | Adil Hassan"
         description="Read Adil Hassan's practical articles about React, JavaScript, Node.js, MongoDB, MERN stack development, and building web projects."
         url="/blogs"
-        keywords="Adil Hassan blog, adil12hassan articles, web development blog Pakistan, React tutorials, JavaScript articles, Node.js, MongoDB, MERN stack tutorials"
+        keywords="Adil Hassan blog, syedadilhassan articles, web development blog Pakistan, React tutorials, JavaScript articles, Node.js, MongoDB, MERN stack tutorials"
       />
       <Navbar />
       <main id="main-content" tabIndex={-1}>

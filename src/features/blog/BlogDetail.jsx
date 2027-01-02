@@ -247,7 +247,7 @@ export default function BlogDetail() {
             }
             keywords={[
               "Adil Hassan",
-              "adil12hassan",
+              "syedadilhassan",
               ...(blog.tags || []),
             ].join(", ")}
             ogType="article"

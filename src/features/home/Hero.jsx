@@ -57,7 +57,7 @@ export default function Hero() {
           <div className="hero-identity" data-hero-reveal>
             <span>BASED IN FAISALABAD, PAKISTAN</span>
             <a
-              href="https://github.com/adil12hassan/"
+              href="https://github.com/syedadilhassan/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Adil on GitHub"
@@ -65,7 +65,7 @@ export default function Hero() {
               <i className="fa-brands fa-github" aria-hidden="true" />
             </a>
             <a
-              href="https://www.linkedin.com/in/adil12hassan/"
+              href="https://www.linkedin.com/in/syedadilhassan/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Adil on LinkedIn"

@@ -27,12 +27,12 @@ const contactInfo = [
 
 const socials = [
   {
-    href: "https://github.com/adil12hassan/",
+    href: "https://github.com/syedadilhassan/",
     icon: "fa-brands fa-github",
     label: "GitHub",
   },
   {
-    href: "https://www.linkedin.com/in/adil12hassan/",
+    href: "https://www.linkedin.com/in/syedadilhassan/",
     icon: "fa-brands fa-linkedin-in",
     label: "LinkedIn",
   },

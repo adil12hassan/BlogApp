@@ -7,9 +7,11 @@ import DOMPurify from "dompurify";
 const KNOWN_LINK_FIXES = [
   // Velora website moved; the old Vercel address returns 404.
   [/^https?:\/\/velora-website-rho-three\.vercel\.app/i, "https://velorawebsite-tawny.vercel.app"],
-  // GitHub username is adil12hassan (no hyphens); the hyphenated name 404s.
-  [/^https?:\/\/(www\.)?github\.com\/adil-12-hassan(?=\/|$)/i, "https://github.com/adil12hassan"],
-  [/^https?:\/\/(www\.)?linkedin\.com\/in\/adil-12-hassan(?=\/|$)/i, "https://www.linkedin.com/in/adil12hassan"],
+  // GitHub/LinkedIn username is syedadilhassan (changed Jan 2027 from
+  // adil12hassan); the hyphenated name 404s and old links still redirect,
+  // but normalise both to the current username.
+  [/^https?:\/\/(www\.)?github\.com\/(adil-12-hassan|adil12hassan)(?=\/|$)/i, "https://github.com/syedadilhassan"],
+  [/^https?:\/\/(www\.)?linkedin\.com\/in\/(adil-12-hassan|adil12hassan)(?=\/|$)/i, "https://www.linkedin.com/in/syedadilhassan"],
 ];
 
 export function safeUrl(value) {
